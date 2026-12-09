@@ -18,7 +18,7 @@ CASES = ['digital-savings', 'share-catalogue', 'banner-configuration',
 EMAIL = 'pranaydesigner03@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/'
 BEHANCE = 'https://www.behance.net/pranayputhumb'
-RESUME = 'https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing'
+RESUME = 'https://drive.google.com/file/d/1yP967pHNfWRgmf8uxzjBacIM-jiYnu1b/view?usp=sharing'
 
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>')
