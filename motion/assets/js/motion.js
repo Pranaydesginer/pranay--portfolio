@@ -217,8 +217,8 @@
   'use strict';
   var root = document.documentElement;
   function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('calm'); }
-  var RESUME = 'https://drive.google.com/uc?export=download&id=1yP967pHNfWRgmf8uxzjBacIM-jiYnu1b';
-  var RESUME_VIEW = 'https://drive.google.com/file/d/1yP967pHNfWRgmf8uxzjBacIM-jiYnu1b/view?usp=sharing';
+  var RESUME = 'https://drive.google.com/uc?export=download&id=1-sXQrkiLeYeNuJlTmqNlxeFol_ezvRS1';
+  var RESUME_VIEW = 'https://drive.google.com/file/d/1-sXQrkiLeYeNuJlTmqNlxeFol_ezvRS1/view?usp=sharing';
   var EMAIL = 'pranaydesigner03@gmail.com';
 
   /* ---------- Intro card: lines light up one by one ---------- */

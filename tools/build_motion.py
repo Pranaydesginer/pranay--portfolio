@@ -8,8 +8,8 @@ import os
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motion', 'index.html')
 CLASSIC = 'https://pranay-portfolio-five-alpha.vercel.app/'
-RESUME = 'https://drive.google.com/file/d/1yP967pHNfWRgmf8uxzjBacIM-jiYnu1b/view?usp=sharing'
-RESUME_DL = 'https://drive.google.com/uc?export=download&amp;id=1yP967pHNfWRgmf8uxzjBacIM-jiYnu1b'
+RESUME = 'https://drive.google.com/file/d/1-sXQrkiLeYeNuJlTmqNlxeFol_ezvRS1/view?usp=sharing'
+RESUME_DL = 'https://drive.google.com/file/d/1-sXQrkiLeYeNuJlTmqNlxeFol_ezvRS1/view?usp=sharing'
 EMAIL = 'pranaydesigner03@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/'
 BEHANCE = 'https://www.behance.net/pranayputhumb'
