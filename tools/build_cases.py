@@ -80,7 +80,7 @@ def page(slug):
     <a class="csm-top__me" href="index.html#top"><img src="assets/img/portrait.webp" alt=""><span>Pranay Chowdary</span></a>
     <nav class="csm-top__nav" aria-label="Site">
       <a href="index.html#process">Process</a><a href="index.html#contact">Contact</a>
-      <a class="csm-top__cta" href="{RESUME}" target="_blank" rel="noopener">Resume {DOWN}</a>
+      <a class="csm-top__cta" href="{RESUME}" target="_blank" rel="noopener">Resume {ARROW}</a>
     </nav>
     <span class="csm-top__progress" aria-hidden="true"><i></i></span>
   </header>

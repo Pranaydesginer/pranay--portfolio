@@ -254,11 +254,11 @@
     });
     return m;
   }
-  var FILE = '<a class="file" href="' + RESUME + '" target="_blank" rel="noopener" aria-label="Download Pranay\'s resume">' +
+  var FILE = '<a class="file" href="' + RESUME_VIEW + '" target="_blank" rel="noopener" aria-label="Open Pranay\'s resume in a new tab">' +
     '<span class="file__preview"><b>Pranay Puthumbaka</b><i></i><i></i><i></i><i></i></span>' +
     '<span class="file__row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>' +
     '<span class="file__name">Pranay Resume.pdf<small>PDF · opens in Google Drive</small></span>' +
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span></a>';
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>';
   var EMAIL_MSG = 'or email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br><button class="msg__copy" type="button" data-copy>Copy email</button>';
   var SCRIPT = [
     ['me', 'hey, what do you do?'],

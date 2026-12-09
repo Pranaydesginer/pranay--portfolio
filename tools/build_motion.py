@@ -226,7 +226,7 @@ def build():
     <!-- Contact: full-bleed photo, big playful line, stickers (closing screen) -->
     <section class="contact contact--photo" id="contact" aria-labelledby="contact-title">
       <div class="contact__stage">
-        <a class="tag-resume" href="{RESUME_DL}" target="_blank" rel="noopener">Download resume <span class="eyes" aria-hidden="true"><i><b></b></i><i><b></b></i></span></a>
+        <a class="tag-resume" href="{RESUME}" target="_blank" rel="noopener">View resume <span class="eyes" aria-hidden="true"><i><b></b></i><i><b></b></i></span></a>
         <h2 class="contact__title" id="contact-title">Let's make <span class="sticker-star" aria-hidden="true">✦</span> complex<br>things <span class="sel"><span class="sel__word">simple</span><i></i><i></i><i></i><i></i><span class="sel__cursor" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.5L10 21z" fill="#E4F98C" stroke="#15162B" stroke-width="1.5" stroke-linejoin="round"/></svg><em>Pranay</em></span></span>.</h2>
         <div class="contact__chips">
           <span class="cchip"><span>Say hi at <b>{EMAIL}</b></span><button type="button" data-copy-email="{EMAIL}">copy</button></span>
@@ -247,7 +247,7 @@ def build():
 
   <!-- Sticky bottom dock -->
   <nav class="dock glass" aria-label="Quick actions">
-    <a class="dock__primary" href="{RESUME_DL}" target="_blank" rel="noopener">Resume {I['down']}</a>
+    <a class="dock__primary" href="{RESUME}" target="_blank" rel="noopener">Resume {I['arrow']}</a>
     <a href="mailto:{EMAIL}" aria-label="Say hi by email">{I['mail']} <span class="dock__label">Say hi</span></a>
     <button type="button" data-auto aria-pressed="false" aria-label="Auto-scroll the page">{I['play']} <span class="dock__label">Auto-scroll</span></button>
     <a href="#top" aria-label="Back to top">{I['up']}</a>
