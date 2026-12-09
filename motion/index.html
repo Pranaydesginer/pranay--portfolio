@@ -7,23 +7,44 @@
   <meta name="description" content="Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Telugu:wght@700&amp;family=Noto+Sans+Devanagari:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
-  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('has-loader','stack')})();</script>
+  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}r.classList.add('js','has-loader');r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')})();</script>
 </head>
 <body>
-  <!-- Greeting loader: plays first, then the curtain lifts onto the site -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__blobs"><i></i><i></i><i></i></div>
-    <span class="loader__corner loader__corner--tl">Pranay Chowdary</span>
-    <span class="loader__corner loader__corner--tr">Product Designer</span>
-    <span class="loader__corner loader__corner--bl">Designing with AI</span>
-    <span class="loader__corner loader__corner--br"><b data-count>000</b></span>
-    <p class="loader__greet"><i class="loader__dot"></i><span data-greet>Hello</span></p>
-    <div class="loader__welcome"><span>Welcome.</span></div>
-    <button class="loader__skip" type="button" tabindex="-1">Skip intro &rarr;</button>
-    <svg class="loader__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 0 Q50 20 100 0 Z"/></svg>
+  <!-- Welcome screen + intro transition: copied from the classic site (same markup, colours, timing) -->
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="welcome__inner">
+      <div class="laptop" aria-hidden="true">
+        <div class="laptop__screen">
+          <span class="laptop__cam"></span>
+          <div class="laptop__display"><span id="welcomeText"></span><span class="caret"></span></div>
+        </div>
+        <div class="laptop__deck"><span class="laptop__keys"></span><span class="laptop__pad"></span></div>
+      </div>
+      <button class="enter-btn" id="welcomeEnter" type="button">
+        Enter
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg>
+      </button>
+      <p class="welcome__hint">Enter or click to continue</p>
+    </div>
+    <button class="welcome__skip" id="welcomeSkip" type="button">Skip intro <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__cell">
+      <span class="intro__line intro__line--top"></span>
+      <span class="intro__line intro__line--bottom"></span>
+      <span class="intro__line intro__line--left"></span>
+      <span class="intro__line intro__line--right"></span>
+      <span class="intro__label intro__label--tl">Pranay Chowdary</span>
+      <span class="intro__label intro__label--tr">Product Designer</span>
+      <span class="intro__label intro__label--bl">Designing with AI</span>
+      <span class="intro__label intro__label--br">Portfolio · 2026</span>
+      <span class="intro__greet" id="introGreet"></span>
+      <span class="intro__block"><span>Welcome.</span></span>
+    </div>
+    <button class="intro__skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">&rarr;</span></button>
   </div>
   <!-- Page-change curtain for project links -->
   <div class="curtain" aria-hidden="true"><svg class="curtain__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 Q50 -10 100 10 Z"/></svg><span class="curtain__title"></span></div>

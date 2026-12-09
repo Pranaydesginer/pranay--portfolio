@@ -333,49 +333,85 @@
   function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('calm'); }
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- Greeting loader (same greetings as the classic site) ---------- */
-  var L = document.getElementById('loader');
+  /* ---------- Welcome screen + intro: same as the classic site ---------- */
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ready() {
     if (root.classList.contains('is-ready')) return;
     root.classList.add('is-ready');
     document.dispatchEvent(new Event('pp:ready'));
   }
-  if (!L || !root.classList.contains('has-loader')) { ready(); }
-  else {
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.scrollTo(0, 0);
-    var greet = L.querySelector('[data-greet]');
-    var count = L.querySelector('[data-count]');
-    var words = ['Hello', 'नमस्ते', 'నమస్కారం', 'Hola', 'Bonjour', 'Ciao'];
-    var timers = [], leaving = false, t0 = performance.now(), TOTAL = 3000;
-    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-    function tick(t) {
-      var p = Math.min(1, (t - t0) / TOTAL); p = 1 - Math.pow(1 - p, 3);
-      if (count) count.textContent = ('00' + Math.round(p * 100)).slice(-3);
-      if (p < 1 && !leaving) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-    later(function () { L.classList.add('is-on'); }, 60);
-    words.forEach(function (w, i) {
-      if (!i) return;
+  var revealPage = ready;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
+  var intro = document.getElementById('intro');
+  var greetEl = document.getElementById('introGreet');
+  var greetings = ['Hello', '\u0928\u092e\u0938\u094d\u0924\u0947', '\u0c28\u0c2e\u0c38\u0c4d\u0c15\u0c3e\u0c30\u0c02', 'Hola', 'Bonjour', 'Ciao'];
+  var timers = [];
+  var introRunning = false;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function endIntro() {
+    if (!introRunning) return;
+    introRunning = false;
+    timers.forEach(clearTimeout); timers = [];
+    document.removeEventListener('keydown', introKeys);
+    intro.classList.add('is-leaving');
+    setTimeout(function () { intro.className = 'intro'; intro.setAttribute('aria-hidden', 'true'); }, 950);
+    revealPage();
+  }
+  function introKeys(e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); endIntro(); } }
+  function playIntro() {
+    if (reducedMotion || !intro || !greetEl) { revealPage(); return; }
+    introRunning = true;
+    intro.classList.add('is-active');
+    document.addEventListener('keydown', introKeys);
+    if (skipBtn) skipBtn.focus({ preventScroll: true });
+    later(function () { intro.classList.add('lines-in'); }, 60);
+    greetings.forEach(function (word, i) {
       later(function () {
-        greet.classList.add('is-swap');
-        later(function () { greet.textContent = w; greet.classList.remove('is-swap'); }, 170);
-      }, 300 + i * 420);
+        if (i === 0) { greetEl.textContent = word; return; }
+        greetEl.classList.add('is-swapping');
+        later(function () { greetEl.textContent = word; greetEl.classList.remove('is-swapping'); }, 170);
+      }, 700 + i * 380);
     });
-    later(function () { L.classList.add('is-welcome'); }, 3150);
-    later(exit, 3950);
-    function exit() {
-      if (leaving) return;
-      leaving = true; timers.forEach(clearTimeout);
-      document.removeEventListener('keydown', keys);
-      L.classList.add('is-leaving');
-      setTimeout(ready, 250);
-      setTimeout(function () { L.style.display = 'none'; }, 1100);
+    later(function () { intro.classList.add('block-in'); }, 3200);
+    later(function () { intro.classList.add('block-out'); greetEl.textContent = ''; }, 4200);
+    later(endIntro, 4500);
+  }
+  var skipBtn = document.getElementById('introSkip');
+  if (skipBtn) skipBtn.addEventListener('click', endIntro);
+
+  var welcome = document.getElementById('welcome');
+  if (!welcome) { revealPage(); }
+  else {
+    var textEl = document.getElementById('welcomeText');
+    var word = 'Welcome', done = false;
+    if (reducedMotion) textEl.textContent = word;
+    else {
+      var wi = 0;
+      var typer = setInterval(function () { textEl.textContent = word.slice(0, ++wi); if (wi >= word.length) clearInterval(typer); }, 140);
     }
-    function keys(e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); exit(); } }
-    document.addEventListener('keydown', keys);
-    L.querySelector('.loader__skip').addEventListener('click', exit);
+    var continueOn = function () {
+      if (done) return; done = true;
+      document.removeEventListener('keydown', welcomeKeys);
+      welcome.classList.add('is-leaving');
+      setTimeout(function () { welcome.style.display = 'none'; playIntro(); }, 500);
+    };
+    var welcomeKeys = function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); continueOn(); }
+    };
+    var skipAll = function (e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (done) return; done = true;
+      document.removeEventListener('keydown', welcomeKeys);
+      welcome.classList.add('is-leaving');
+      setTimeout(function () { welcome.style.display = 'none'; revealPage(); }, reducedMotion ? 0 : 300);
+    };
+    var welcomeSkip = document.getElementById('welcomeSkip');
+    if (welcomeSkip) welcomeSkip.addEventListener('click', skipAll);
+    document.addEventListener('keydown', function (e) { if (!done && e.key === 'Escape') skipAll(e); });
+    document.addEventListener('keydown', welcomeKeys);
+    welcome.addEventListener('click', continueOn);
   }
 
   /* ---------- Curtain into case studies ---------- */
