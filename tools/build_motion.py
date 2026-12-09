@@ -1,287 +1,219 @@
 #!/usr/bin/env python3
-"""Builds the animated edition of the portfolio into motion/.
+"""Builds the animated draft of the portfolio into motion/index.html.
 
 Run from the repository root:  python3 tools/build_motion.py
 The classic site (the HTML files at the repository root) is never touched.
 """
 import os
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motion')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'motion', 'index.html')
 CLASSIC = 'https://pranay-portfolio-five-alpha.vercel.app/'
 RESUME = 'https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing'
+RESUME_DL = 'https://drive.google.com/uc?export=download&amp;id=15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C'
 EMAIL = 'pranaydesigner03@gmail.com'
 LINKEDIN = 'https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/'
 BEHANCE = 'https://www.behance.net/pranayputhumb'
-GREETINGS = 'Hello|नमस्ते|నమస్కారం|Hola|Bonjour|Ciao'
 
-# Projects, in priority order. kind: pro | personal. phone: tall mobile screenshot.
-PROJECTS = [
-    dict(key='digital-savings', title='Digital Savings', what='Redeem flow · ERP + mobile app', kind='pro', bg='#E7ECF7', phone=False),
-    dict(key='share-catalogue', title='Share Catalogue', what='Shareable catalogue · Web & mobile', kind='pro', bg='#F2EBE3', phone=False),
-    dict(key='banner-configuration', title='Banner Configuration', what='Banner publishing · ERP → app', kind='pro', bg='#E6EBF2', phone=False),
-    dict(key='pocketly', title='Pocketly', what='Money app concept · Mobile', kind='personal', bg='#E2F2E8', phone=True),
-    dict(key='gamyam', title='TSRTC Gamyam', what='Bus app redesign · Mobile', kind='personal', bg='#E5EDFA', phone=True),
-    dict(key='kfc', title='KFC Redesign', what='Website redesign concept', kind='personal', bg='#F7E4E2', phone=False),
-    dict(key='freshfarm', title='Fresh Farm', what='Organic store website', kind='personal', bg='#E6F1E2', phone=False),
+I = {  # small inline icons
+ 'in': '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H10z"/></svg>',
+ 'be': '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.4 1.4-1.1 1.4-2.1C9.6 7.3 8.1 6.5 6 6.5H1v11h5.2c2.2 0 4.1-1 4.1-3.3 0-1.4-.7-2.5-2.1-2.8zM3.3 8.4h2.4c.9 0 1.7.2 1.7 1.2s-.6 1.3-1.5 1.3H3.3zm2.6 7.2H3.3v-3h2.7c1.1 0 1.8.4 1.8 1.5s-.8 1.5-1.9 1.5zM15 7.5h5.4v1.3H15zm2.8 2.1c-2.6 0-4.4 1.9-4.4 4.4 0 2.6 1.6 4.4 4.4 4.4 2.1 0 3.4-.9 4.1-2.8h-2.1c-.3.7-1.1 1-1.9 1-1.4 0-2.1-.8-2.1-2.1H22c.2-2.8-1.3-4.9-4.2-4.9zm-2 3.4c.1-1.1.8-1.8 1.9-1.8 1.2 0 1.8.7 1.9 1.8z"/></svg>',
+ 'mail': '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ 'arrow': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+ 'down': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/><path d="M5 20h14"/></svg>',
+ 'up': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/></svg>',
+ 'play': '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',
+ 'sliders': '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+}
+
+WAYS = [
+    ('01', 'Research', 'Understand the business before the screen', 'ht-research'),
+    ('02', 'User flows', 'Map every path, status and edge case', 'ht-flows'),
+    ('03', 'Design', 'Clear UI with reusable Figma components', 'ht-design'),
+    ('04', 'Validate', 'Review with PMs, test in UAT with QA', 'ht-validate'),
+    ('05', 'Iterate', 'Refine, hand off and improve every sprint', 'ht-iterate'),
 ]
-STRIP_A = [('s1', '#E9E6DF'), ('s2', '#F1E3E1'), ('s3', '#DDE7F3'), ('s4', '#EDE3D8'), ('s5', '#E3E2F0'), ('s6', '#E2EEDC')]
-STRIP_B = [('s7', '#E8EFE3'), ('s8', '#F2E2E2'), ('s9', '#DFE8E6'), ('s10', '#E6E8F4'), ('s11', '#EFEAE2'), ('s12', '#E4EAF1')]
 
-ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+# key, title, subtitle, kind, background, phone, wide, cover
+WORK = [
+    ('digital-savings', 'Digital Savings', 'Redeem flow · ERP + mobile app', 'pro', '#E8EAFF', False, True, 'cover-digital-savings'),
+    ('pocketly', 'Pocketly', 'Money app concept · Mobile', 'personal', '#E6F7EC', True, False, 'cover-pocketly'),
+    ('share-catalogue', 'Share Catalogue', 'Shareable catalogue · Web & mobile', 'pro', '#F4EEE6', False, False, 'cover-share-catalogue'),
+    ('banner-configuration', 'Banner Configuration', 'Banner publishing · ERP → app', 'pro', '#EEF1F7', False, False, 'cover-banner-configuration'),
+    ('gamyam', 'TSRTC Gamyam', 'Bus app redesign · Mobile', 'personal', '#E7EEFC', True, False, 'cover-gamyam'),
+    ('kfc', 'KFC Redesign', 'Website redesign concept', 'personal', '#FBE9E7', False, False, 'cover-kfc'),
+    ('freshfarm', 'Fresh Farm', 'Organic store website', 'personal', '#EBF5E6', False, True, 'cover-freshfarm'),
+]
 
 
-def head(title, desc):
-    return f'''<!DOCTYPE html>
+def liquid():
+    return ('<div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
+            '<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>'
+            '<div class="grain" aria-hidden="true"></div>')
+
+
+def build():
+    stamps = ''.join(f'''
+        <article class="stamp-wrap"><div class="stamp"><div class="stamp__inner">
+          <div class="stamp__img"><img src="assets/img/{img}.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="stamp__num">{n}</p><h3>{t}</h3><p>{d}</p>
+        </div></div></article>''' for n, t, d, img in WAYS)
+
+    cards = ''
+    for key, title, sub, kind, bg, phone, wide, cover in WORK:
+        tag = '<span class="card__tag card__tag--pro">Professional</span>' if kind == 'pro' else '<span class="card__tag card__tag--per">Personal</span>'
+        cls = 'card reveal' + (' card--phone' if phone else '') + (' card--wide' if wide else '')
+        cards += f'''
+        <article class="{cls}" data-kind="{kind}">
+          <a href="{CLASSIC}{key}.html" aria-label="{title} case study">
+            {tag}
+            <div class="card__media" style="background:{bg}"><img src="assets/img/{cover}.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">{title}</h3><p class="card__sub">{sub}</p></div><span class="card__go">{I['arrow']}</span></div>
+          </a>
+        </article>'''
+
+    places = ''.join(f'<figure><img src="assets/img/place-{i}.webp" alt="" loading="lazy" decoding="async"></figure>' for i in range(1, 7))
+
+    html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <meta name="description" content="{desc}">
+  <title>Pranay · Product Designer</title>
+  <meta name="description" content="Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
-'''
+  <a class="sr-only" href="#about">Skip to content</a>
 
-
-def chrome(active, light_nav=False):
-    def link(href, label):
-        cur = ' aria-current="page"' if href == active else ''
-        return f'<li><a class="nav__link" href="{href}"{cur}>{label}</a></li>'
-    def mlink(href, label):
-        cur = ' aria-current="page"' if href == active else ''
-        return f'<li><a href="{href}"{cur}>{label}</a></li>'
-    return f'''  <a class="sr-only" href="#main">Skip to content</a>
-
-  <!-- Page transition curtain -->
-  <div class="curtain" aria-hidden="true">
-    <svg class="curtain__curve curtain__curve--top" data-curve="up"><path/></svg>
-    <p class="curtain__label">Pranay</p>
-    <svg class="curtain__curve" data-curve="down"><path/></svg>
-  </div>
-
-  <header class="nav{' nav--light' if light_nav else ''}">
-    <a class="logo" href="index.html" data-label="Home" aria-label="Pranay, home">
-      <span class="logo__c">©</span>
-      <span class="logo__roll"><span class="logo__first">Designed by</span><span class="logo__rest">Pranay<span class="dot">.</span></span></span>
-    </a>
-    <nav aria-label="Main">
-      <ul class="nav__links">
-        {link('work.html', 'Work')}
-        {link('about.html', 'About')}
-        <li><a class="nav__link" href="#contact">Contact</a></li>
-        <li><a class="nav__link nav__link--resume" href="{RESUME}" target="_blank" rel="noopener">Resume {ARROW}</a></li>
-      </ul>
+  <!-- Sticky glass top bar with scroll progress -->
+  <header class="topbar glass">
+    <div class="topbar__socials">
+      <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{I['in']}</a>
+      <a href="{BEHANCE}" target="_blank" rel="noopener" aria-label="Behance">{I['be']}</a>
+      <a href="mailto:{EMAIL}" aria-label="Email">{I['mail']}</a>
+    </div>
+    <a class="topbar__me" href="#top"><img src="assets/img/portrait.webp" alt=""><span>I'm Pranay Chowdary</span></a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a>
     </nav>
+    <div class="topbar__progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <button class="menu-btn magnet" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="menu-btn__bars magnet__inner"></span></button>
-  <aside class="menu" id="menu" aria-label="Menu">
-    <div>
-      <p class="menu__label">Navigation</p>
-      <ul class="menu__links">
-        {mlink('index.html', 'Home')}
-        {mlink('work.html', 'Work')}
-        {mlink('about.html', 'About')}
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="menu__label">Socials</p>
-      <div class="menu__socials">
-        <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="{BEHANCE}" target="_blank" rel="noopener">Behance</a>
-        <a href="{RESUME}" target="_blank" rel="noopener">Resume</a>
-        <a href="{CLASSIC}" target="_blank" rel="noopener">Classic site</a>
-      </div>
-    </div>
-  </aside>
-'''
-
-
-def project_list(items, label_left='Project', label_right='Type'):
-    rows = ''
-    for i, p in enumerate(items):
-        tag = '<span class="prow__tag prow__tag--pro">Professional</span>' if p['kind'] == 'pro' else '<span class="prow__tag">Personal</span>'
-        rows += f'''        <li class="prow{' prow--phone' if p['phone'] else ''}" data-index="{i}" data-kind="{p['kind']}">
-          <a href="{CLASSIC}{p['key']}.html" data-label="{p['title']}">
-            <span class="prow__thumb" style="background:{p['bg']}"><img src="assets/img/cover-{p['key']}.webp" alt="" loading="lazy" decoding="async"></span>
-            <h3 class="prow__title">{p['title']}</h3>
-            <span class="prow__meta">{tag}<span>{p['what']}</span></span>
-          </a>
-        </li>
-'''
-    slides = ''.join(
-        f'<div class="preview__slide{" preview__slide--phone" if p["phone"] else ""}" style="background:{p["bg"]}"><img src="assets/img/cover-{p["key"]}.webp" alt="" decoding="async"></div>'
-        for p in items)
-    return f'''      <p class="work__label"><span>{label_left}</span><span>{label_right}</span></p>
-      <ul class="plist">
-{rows}      </ul>
-''', f'''  <!-- Floating project preview (desktop) -->
-  <div class="preview" aria-hidden="true"><div class="preview__slider">{slides}</div></div>
-  <div class="preview-cursor" aria-hidden="true"></div>
-  <div class="preview-label" aria-hidden="true">View</div>
-'''
-
-
-def footer():
-    return f'''  <div class="footer-wrap" id="contact">
-    <div class="footer-curve" aria-hidden="true"></div>
-    <section class="contact" aria-labelledby="contact-title">
-      <h2 class="contact__title reveal" id="contact-title"><span class="contact__avatar"><img src="assets/img/portrait.webp" alt="" loading="lazy"></span><span>Let's work<br>together</span></h2>
-      <div class="contact__rule">
-        <div class="contact__cta">
-          <a class="magnet" data-strength="0.4" href="mailto:{EMAIL}" aria-label="Get in touch by email">
-            <span class="btn-round btn-round--blue"><span class="magnet__inner">Get in touch</span></span>
-          </a>
+  <main>
+    <!-- Hero: liquid-blue motion background -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      {liquid()}
+      <div class="hero__inner">
+        <span class="hero__hi glass"><img src="assets/img/portrait.webp" alt="">Hi, I'm Pranay 👋</span>
+        <p class="label">Product Designer · B2B SaaS · ERP · Mobile</p>
+        <h1 class="h-xl hero__title" id="hero-title" data-split>I turn complex workflows into simple, human experiences.</h1>
+        <div class="hero__cta">
+          <a class="btn btn--lime" href="#work">See my work {I['down']}</a>
+          <a class="btn btn--glass" href="{RESUME}" target="_blank" rel="noopener">Resume {I['arrow']}</a>
         </div>
       </div>
-      <div class="contact__pills">
-        <a class="magnet" href="mailto:{EMAIL}"><span class="btn-pill btn-pill--dark"><span class="magnet__inner">{EMAIL}</span></span></a>
-        <a class="magnet" href="{LINKEDIN}" target="_blank" rel="noopener"><span class="btn-pill btn-pill--dark"><span class="magnet__inner">LinkedIn {ARROW}</span></span></a>
+      <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+    </section>
+
+    <!-- Story: polaroids + highlight card -->
+    <section class="story" id="about" aria-labelledby="about-title">
+      <div class="polaroids">
+        <figure class="polaroid polaroid--a"><span class="tape"></span><img src="assets/img/portrait.webp" alt="Portrait of Pranay."><figcaption>Hi, I'm Pranay</figcaption></figure>
+        <figure class="polaroid polaroid--b"><span class="tape"></span><img src="assets/img/at-work.webp" alt="Pranay designing at his desk." loading="lazy"><figcaption>Designing at Cixcent</figcaption></figure>
       </div>
-      <div class="contact__base">
-        <div><small>Version</small>2026 © Edition</div>
-        <div><small>Local time</small><span data-clock>Hyderabad</span></div>
-        <div><small>Socials</small><span class="contact__socials"><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="{BEHANCE}" target="_blank" rel="noopener">Behance</a><a href="{RESUME}" target="_blank" rel="noopener">Resume</a></span></div>
+      <div>
+        <p class="label reveal" id="about-title">About</p>
+        <div class="story__card reveal" style="margin-top:22px">
+          <p>From <span class="hl">electronics engineering</span> to designing an <span class="hl">enterprise ERP</span> and its mobile apps, every step has been about making complex work feel simple.</p>
+        </div>
+        <div class="story__stats reveal">
+          <div class="stat"><b>15+</b><span>ERP modules designed</span></div>
+          <div class="stat"><b>200+</b><span>Loans 24K screens</span></div>
+        </div>
       </div>
     </section>
+
+    <!-- How I work: halftone stamps on liquid blue -->
+    <section class="ways" id="process" aria-labelledby="ways-title">
+      {liquid()}
+      <div class="ways__head"><p class="label">In 5 ways</p><h2 class="h-lg" id="ways-title">How I work</h2></div>
+      <div class="stamps">{stamps}
+      </div>
+    </section>
+
+    <!-- Work: tabs + grid -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__top">
+        <div><p class="label reveal">Selected projects</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2></div>
+        <div class="tabs glass" role="tablist" aria-label="Filter projects">
+          <span class="tabs__pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="pro">Professional</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="personal">Personal</button>
+        </div>
+      </div>
+      <div class="grid" style="grid-auto-flow: dense">{cards}
+      </div>
+    </section>
+
+    <!-- Auto-scrolling photo band -->
+    <section class="band" aria-labelledby="band-title">
+      <div class="band__head"><div><p class="label">Off the clock</p><h2 class="h-md" id="band-title" style="margin-top:8px">Cricket on weekends, travel when I can.</h2></div></div>
+      <div class="marquee" aria-hidden="true">{places}{places}</div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="label" style="color:var(--ink)">Contact</p>
+      <h2 class="h-xl reveal" id="contact-title" style="margin-top:14px">Let's make complex <span class="hl">simple.</span></h2>
+      <div class="contact__row reveal">
+        <a class="btn btn--lime" href="mailto:{EMAIL}" style="background:#fff">{I['mail']} {EMAIL}</a>
+        <a class="btn btn--lime" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {I['arrow']}</a>
+      </div>
+      <div class="contact__base">
+        <span>© 2026 Pranay Chowdary Puthumbaka</span>
+        <span>Hyderabad · <span data-clock>IST</span></span>
+        <a href="{CLASSIC}" target="_blank" rel="noopener">Classic version ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky bottom dock -->
+  <nav class="dock glass" aria-label="Quick actions">
+    <a class="dock__primary" href="{RESUME_DL}" target="_blank" rel="noopener">Resume {I['down']}</a>
+    <a href="mailto:{EMAIL}" aria-label="Say hi by email">{I['mail']} <span class="dock__label">Say hi</span></a>
+    <button type="button" data-auto aria-pressed="false" aria-label="Auto-scroll the page">{I['play']} <span class="dock__label">Auto-scroll</span></button>
+    <a href="#top" aria-label="Back to top">{I['up']}</a>
+  </nav>
+
+  <!-- Glass design panel: theme + accessibility -->
+  <button class="panel-btn glass" type="button" aria-label="Design settings" aria-expanded="false" aria-controls="design-panel">{I['sliders']}</button>
+  <div class="panel glass" id="design-panel" role="dialog" aria-label="Design settings">
+    <h2>Design</h2>
+    <h3>Theme</h3>
+    <div class="swatches">
+      <button class="swatch" type="button" data-pair="lime" aria-label="Lime and blue"><span style="background:#E4F98C"></span><span style="background:#4C54DE"></span></button>
+      <button class="swatch" type="button" data-pair="mint" aria-label="Yellow and green"><span style="background:#FFE58A"></span><span style="background:#22806A"></span></button>
+      <button class="swatch" type="button" data-pair="coral" aria-label="Mint and rose"><span style="background:#CFF5E7"></span><span style="background:#C2416B"></span></button>
+    </div>
+    <h3>Accessibility</h3>
+    <button class="toggle" type="button" data-class="calm">Reduce motion <i></i></button>
+    <button class="toggle" type="button" data-class="hc">High contrast <i></i></button>
+    <button class="toggle" type="button" data-class="big">Larger text <i></i></button>
   </div>
-'''
 
-
-def tail():
-    return '''  <script src="assets/js/lenis.min.js"></script>
+  <script src="assets/js/lenis.min.js"></script>
   <script src="assets/js/motion.js"></script>
-  <script>
-    // Local time in Hyderabad for the footer
-    (function () {
-      var el = document.querySelector('[data-clock]'); if (!el) return;
-      function tick() {
-        try { el.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) {}
-      }
-      tick(); setInterval(tick, 30000);
-    })();
-  </script>
 </body>
 </html>
 '''
-
-
-def strip(items, cls):
-    return f'<div class="strip {cls}">' + ''.join(
-        f'<div class="strip__item" style="background:{bg}"><img src="assets/img/{k}.webp" alt="" loading="lazy" decoding="async"></div>' for k, bg in items) + '</div>'
-
-
-def build_index():
-    lst, pv = project_list(PROJECTS[:4], 'Recent work', 'Type')
-    body = head('Pranay · Product Designer', 'Animated portfolio of Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.')
-    body += f'''  <!-- Greeting preloader (first visit) -->
-  <div class="preloader" data-words="{GREETINGS}" role="status" aria-live="polite">
-    <p class="preloader__word">Hello</p>
-    <svg class="preloader__curve" data-curve="down"><path/></svg>
-    <button class="preloader__skip" type="button">Skip intro →</button>
-  </div>
-''' + chrome('index.html', light_nav=True) + f'''
-  <main id="main">
-    <section class="hero" aria-label="Introduction">
-      <div class="hero__photo"><img src="assets/img/portrait.webp" alt="Portrait of Pranay Chowdary Puthumbaka." fetchpriority="high"></div>
-      <div class="hero__badge">
-        <span>Located<br>in Hyderabad,<br>India</span>
-        <span class="hero__globe" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
-      </div>
-      <div class="hero__role">
-        <span class="hero__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 7l10 10M17 8v9H8"/></svg></span>
-        <p style="margin:0">Product Designer<br>B2B SaaS, ERP &amp; mobile apps</p>
-      </div>
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track"><p class="marquee__text">Pranay Chowdary Puthumbaka —</p><p class="marquee__text">Pranay Chowdary Puthumbaka —</p></div>
-      </div>
-      <h1 class="sr-only">Pranay Chowdary Puthumbaka, Product Designer</h1>
-    </section>
-
-    <section class="intro" aria-label="About">
-      <p class="intro__lead" data-split>I turn complex workflows into simple, human experiences, taking B2B products from first requirement to release.</p>
-      <p class="intro__side reveal">Product Designer at Cixcent Technologies, designing an enterprise ERP for jewellery retail, its customer and store mobile apps, and fintech tools, with PMs, developers and QA.</p>
-      <div class="intro__btn reveal">
-        <a class="magnet" data-strength="0.4" href="about.html" data-label="About"><span class="btn-round"><span class="magnet__inner">About me</span></span></a>
-      </div>
-    </section>
-
-    <section class="work" aria-label="Recent work">
-{lst}      <div class="work__more">
-        <a class="magnet" href="work.html" data-label="Work"><span class="btn-pill"><span class="magnet__inner">More work <sup>7</sup></span></span></a>
-      </div>
-    </section>
-
-    <section class="strips" aria-label="Gallery">
-      {strip(STRIP_A, 'strip--a')}
-      {strip(STRIP_B, 'strip--b')}
-    </section>
-  </main>
-''' + pv + footer() + tail()
-    open(os.path.join(ROOT, 'index.html'), 'w').write(body)
-
-
-def build_work():
-    lst, pv = project_list(PROJECTS, 'Project', 'Type')
-    body = head('Work · Pranay', 'Professional and personal product design projects by Pranay Chowdary Puthumbaka.')
-    body += chrome('work.html') + f'''
-  <main id="main">
-    <section class="page-head"><h1 class="reveal">Turning complex workflows into products people enjoy using</h1></section>
-    <div class="filters">
-      <div class="filters__group" role="group" aria-label="Filter projects">
-        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <sup>7</sup></button>
-        <button class="filter" type="button" data-filter="pro" aria-pressed="false">Professional <sup>3</sup></button>
-        <button class="filter" type="button" data-filter="personal" aria-pressed="false">Personal <sup>4</sup></button>
-      </div>
-      <div class="filters__group" role="group" aria-label="Layout">
-        <button class="filter view-btn" type="button" data-view="list" aria-pressed="true" aria-label="List view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <button class="filter view-btn" type="button" data-view="grid" aria-pressed="false" aria-label="Grid view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></button>
-      </div>
-    </div>
-    <section class="work" aria-label="All projects">
-{lst}    </section>
-  </main>
-''' + pv + footer() + tail()
-    open(os.path.join(ROOT, 'work.html'), 'w').write(body)
-
-
-def build_about():
-    body = head('About · Pranay', 'About Pranay Chowdary Puthumbaka, Product Designer in Hyderabad.')
-    body += chrome('about.html') + f'''
-  <main id="main">
-    <section class="page-head"><h1 class="reveal">Helping product teams turn complex business workflows into clear, usable software</h1></section>
-    <div class="about-grid">
-      <div class="about-copy">
-        <p class="reveal">I'm a Product Designer at <strong>Cixcent Technologies</strong> in Hyderabad, designing B2B SaaS products for jewellery retail: an <strong>enterprise ERP</strong>, its customer and store <strong>mobile apps</strong>, and fintech tools.</p>
-        <p class="reveal">I own features from <strong>requirement gathering</strong> to <strong>developer handoff</strong>: user flows and information architecture, wireframes and prototypes reviewed with the PM, high-fidelity UI in Figma, then specs in Jira and validation with QA in UAT.</p>
-        <h2>Experience</h2>
-        <div class="xp-row reveal"><span>Feb 2026 – Present</span><div><h3>Product Designer · Cixcent Technologies</h3><p>ERP24K platform, My Jeweller 24K and Store 24K mobile apps, and Loans 24K.</p></div></div>
-        <div class="xp-row reveal"><span>Aug 2025 – Jan 2026</span><div><h3>UI/UX Design Intern · Beetsl Soft Solutions</h3><p>Designed Aarogya Parampara, a healthcare and wellness website.</p></div></div>
-        <div style="margin-top:44px" class="reveal">
-          <a class="magnet" href="{RESUME}" target="_blank" rel="noopener"><span class="btn-pill"><span class="magnet__inner">View resume {ARROW}</span></span></a>
-        </div>
-      </div>
-      <figure class="about-photo reveal" style="margin:0"><img src="assets/img/at-work.webp" alt="Pranay at his desk, designing a dashboard in Figma." loading="lazy"></figure>
-    </div>
-    <section class="about-sec" aria-labelledby="help-title">
-      <h2 id="help-title">I can help you with</h2>
-      <div class="services">
-        <div class="service reveal"><span>01</span><h3>Product design</h3><p>From requirements and user flows to wireframes, prototypes and high-fidelity UI, ready for developers.</p></div>
-        <div class="service reveal"><span>02</span><h3>Complex B2B workflows</h3><p>ERP and SaaS flows with every status, state and edge case thought through, for real teams and stores.</p></div>
-        <div class="service reveal"><span>03</span><h3>Web &amp; mobile</h3><p>Consistent experiences across web apps and mobile apps, built with reusable Figma components.</p></div>
-      </div>
-    </section>
-  </main>
-''' + footer() + tail()
-    open(os.path.join(ROOT, 'about.html'), 'w').write(body)
+    open(OUT, 'w').write(html)
+    print('built motion/index.html')
 
 
 if __name__ == '__main__':
-    build_index(); build_work(); build_about()
-    print('built: motion/index.html, motion/work.html, motion/about.html')
+    build()

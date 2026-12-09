@@ -4,170 +4,203 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pranay · Product Designer</title>
-  <meta name="description" content="Animated portfolio of Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
+  <meta name="description" content="Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
-  <!-- Greeting preloader (first visit) -->
-  <div class="preloader" data-words="Hello|नमस्ते|నమస్కారం|Hola|Bonjour|Ciao" role="status" aria-live="polite">
-    <p class="preloader__word">Hello</p>
-    <svg class="preloader__curve" data-curve="down"><path/></svg>
-    <button class="preloader__skip" type="button">Skip intro →</button>
-  </div>
-  <a class="sr-only" href="#main">Skip to content</a>
+  <a class="sr-only" href="#about">Skip to content</a>
 
-  <!-- Page transition curtain -->
-  <div class="curtain" aria-hidden="true">
-    <svg class="curtain__curve curtain__curve--top" data-curve="up"><path/></svg>
-    <p class="curtain__label">Pranay</p>
-    <svg class="curtain__curve" data-curve="down"><path/></svg>
-  </div>
-
-  <header class="nav nav--light">
-    <a class="logo" href="index.html" data-label="Home" aria-label="Pranay, home">
-      <span class="logo__c">©</span>
-      <span class="logo__roll"><span class="logo__first">Designed by</span><span class="logo__rest">Pranay<span class="dot">.</span></span></span>
-    </a>
-    <nav aria-label="Main">
-      <ul class="nav__links">
-        <li><a class="nav__link" href="work.html">Work</a></li>
-        <li><a class="nav__link" href="about.html">About</a></li>
-        <li><a class="nav__link" href="#contact">Contact</a></li>
-        <li><a class="nav__link nav__link--resume" href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
-      </ul>
+  <!-- Sticky glass top bar with scroll progress -->
+  <header class="topbar glass">
+    <div class="topbar__socials">
+      <a href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H10z"/></svg></a>
+      <a href="https://www.behance.net/pranayputhumb" target="_blank" rel="noopener" aria-label="Behance"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.2 11.4c.9-.4 1.4-1.1 1.4-2.1C9.6 7.3 8.1 6.5 6 6.5H1v11h5.2c2.2 0 4.1-1 4.1-3.3 0-1.4-.7-2.5-2.1-2.8zM3.3 8.4h2.4c.9 0 1.7.2 1.7 1.2s-.6 1.3-1.5 1.3H3.3zm2.6 7.2H3.3v-3h2.7c1.1 0 1.8.4 1.8 1.5s-.8 1.5-1.9 1.5zM15 7.5h5.4v1.3H15zm2.8 2.1c-2.6 0-4.4 1.9-4.4 4.4 0 2.6 1.6 4.4 4.4 4.4 2.1 0 3.4-.9 4.1-2.8h-2.1c-.3.7-1.1 1-1.9 1-1.4 0-2.1-.8-2.1-2.1H22c.2-2.8-1.3-4.9-4.2-4.9zm-2 3.4c.1-1.1.8-1.8 1.9-1.8 1.2 0 1.8.7 1.9 1.8z"/></svg></a>
+      <a href="mailto:pranaydesigner03@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+    <a class="topbar__me" href="#top"><img src="assets/img/portrait.webp" alt=""><span>I'm Pranay Chowdary</span></a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a>
     </nav>
+    <div class="topbar__progress" aria-hidden="true"><span></span></div>
   </header>
 
-  <button class="menu-btn magnet" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="menu-btn__bars magnet__inner"></span></button>
-  <aside class="menu" id="menu" aria-label="Menu">
-    <div>
-      <p class="menu__label">Navigation</p>
-      <ul class="menu__links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="work.html">Work</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="menu__label">Socials</p>
-      <div class="menu__socials">
-        <a href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.behance.net/pranayputhumb" target="_blank" rel="noopener">Behance</a>
-        <a href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
-        <a href="https://pranay-portfolio-five-alpha.vercel.app/" target="_blank" rel="noopener">Classic site</a>
-      </div>
-    </div>
-  </aside>
-
-  <main id="main">
-    <section class="hero" aria-label="Introduction">
-      <div class="hero__photo"><img src="assets/img/portrait.webp" alt="Portrait of Pranay Chowdary Puthumbaka." fetchpriority="high"></div>
-      <div class="hero__badge">
-        <span>Located<br>in Hyderabad,<br>India</span>
-        <span class="hero__globe" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
-      </div>
-      <div class="hero__role">
-        <span class="hero__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 7l10 10M17 8v9H8"/></svg></span>
-        <p style="margin:0">Product Designer<br>B2B SaaS, ERP &amp; mobile apps</p>
-      </div>
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track"><p class="marquee__text">Pranay Chowdary Puthumbaka —</p><p class="marquee__text">Pranay Chowdary Puthumbaka —</p></div>
-      </div>
-      <h1 class="sr-only">Pranay Chowdary Puthumbaka, Product Designer</h1>
-    </section>
-
-    <section class="intro" aria-label="About">
-      <p class="intro__lead" data-split>I turn complex workflows into simple, human experiences, taking B2B products from first requirement to release.</p>
-      <p class="intro__side reveal">Product Designer at Cixcent Technologies, designing an enterprise ERP for jewellery retail, its customer and store mobile apps, and fintech tools, with PMs, developers and QA.</p>
-      <div class="intro__btn reveal">
-        <a class="magnet" data-strength="0.4" href="about.html" data-label="About"><span class="btn-round"><span class="magnet__inner">About me</span></span></a>
-      </div>
-    </section>
-
-    <section class="work" aria-label="Recent work">
-      <p class="work__label"><span>Recent work</span><span>Type</span></p>
-      <ul class="plist">
-        <li class="prow" data-index="0" data-kind="pro">
-          <a href="https://pranay-portfolio-five-alpha.vercel.app/digital-savings.html" data-label="Digital Savings">
-            <span class="prow__thumb" style="background:#E7ECF7"><img src="assets/img/cover-digital-savings.webp" alt="" loading="lazy" decoding="async"></span>
-            <h3 class="prow__title">Digital Savings</h3>
-            <span class="prow__meta"><span class="prow__tag prow__tag--pro">Professional</span><span>Redeem flow · ERP + mobile app</span></span>
-          </a>
-        </li>
-        <li class="prow" data-index="1" data-kind="pro">
-          <a href="https://pranay-portfolio-five-alpha.vercel.app/share-catalogue.html" data-label="Share Catalogue">
-            <span class="prow__thumb" style="background:#F2EBE3"><img src="assets/img/cover-share-catalogue.webp" alt="" loading="lazy" decoding="async"></span>
-            <h3 class="prow__title">Share Catalogue</h3>
-            <span class="prow__meta"><span class="prow__tag prow__tag--pro">Professional</span><span>Shareable catalogue · Web & mobile</span></span>
-          </a>
-        </li>
-        <li class="prow" data-index="2" data-kind="pro">
-          <a href="https://pranay-portfolio-five-alpha.vercel.app/banner-configuration.html" data-label="Banner Configuration">
-            <span class="prow__thumb" style="background:#E6EBF2"><img src="assets/img/cover-banner-configuration.webp" alt="" loading="lazy" decoding="async"></span>
-            <h3 class="prow__title">Banner Configuration</h3>
-            <span class="prow__meta"><span class="prow__tag prow__tag--pro">Professional</span><span>Banner publishing · ERP → app</span></span>
-          </a>
-        </li>
-        <li class="prow prow--phone" data-index="3" data-kind="personal">
-          <a href="https://pranay-portfolio-five-alpha.vercel.app/pocketly.html" data-label="Pocketly">
-            <span class="prow__thumb" style="background:#E2F2E8"><img src="assets/img/cover-pocketly.webp" alt="" loading="lazy" decoding="async"></span>
-            <h3 class="prow__title">Pocketly</h3>
-            <span class="prow__meta"><span class="prow__tag">Personal</span><span>Money app concept · Mobile</span></span>
-          </a>
-        </li>
-      </ul>
-      <div class="work__more">
-        <a class="magnet" href="work.html" data-label="Work"><span class="btn-pill"><span class="magnet__inner">More work <sup>7</sup></span></span></a>
-      </div>
-    </section>
-
-    <section class="strips" aria-label="Gallery">
-      <div class="strip strip--a"><div class="strip__item" style="background:#E9E6DF"><img src="assets/img/s1.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#F1E3E1"><img src="assets/img/s2.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#DDE7F3"><img src="assets/img/s3.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#EDE3D8"><img src="assets/img/s4.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E3E2F0"><img src="assets/img/s5.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E2EEDC"><img src="assets/img/s6.webp" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="strip strip--b"><div class="strip__item" style="background:#E8EFE3"><img src="assets/img/s7.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#F2E2E2"><img src="assets/img/s8.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#DFE8E6"><img src="assets/img/s9.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E6E8F4"><img src="assets/img/s10.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#EFEAE2"><img src="assets/img/s11.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E4EAF1"><img src="assets/img/s12.webp" alt="" loading="lazy" decoding="async"></div></div>
-    </section>
-  </main>
-  <!-- Floating project preview (desktop) -->
-  <div class="preview" aria-hidden="true"><div class="preview__slider"><div class="preview__slide" style="background:#E7ECF7"><img src="assets/img/cover-digital-savings.webp" alt="" decoding="async"></div><div class="preview__slide" style="background:#F2EBE3"><img src="assets/img/cover-share-catalogue.webp" alt="" decoding="async"></div><div class="preview__slide" style="background:#E6EBF2"><img src="assets/img/cover-banner-configuration.webp" alt="" decoding="async"></div><div class="preview__slide preview__slide--phone" style="background:#E2F2E8"><img src="assets/img/cover-pocketly.webp" alt="" decoding="async"></div></div></div>
-  <div class="preview-cursor" aria-hidden="true"></div>
-  <div class="preview-label" aria-hidden="true">View</div>
-  <div class="footer-wrap" id="contact">
-    <div class="footer-curve" aria-hidden="true"></div>
-    <section class="contact" aria-labelledby="contact-title">
-      <h2 class="contact__title reveal" id="contact-title"><span class="contact__avatar"><img src="assets/img/portrait.webp" alt="" loading="lazy"></span><span>Let's work<br>together</span></h2>
-      <div class="contact__rule">
-        <div class="contact__cta">
-          <a class="magnet" data-strength="0.4" href="mailto:pranaydesigner03@gmail.com" aria-label="Get in touch by email">
-            <span class="btn-round btn-round--blue"><span class="magnet__inner">Get in touch</span></span>
-          </a>
+  <main>
+    <!-- Hero: liquid-blue motion background -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <span class="hero__hi glass"><img src="assets/img/portrait.webp" alt="">Hi, I'm Pranay 👋</span>
+        <p class="label">Product Designer · B2B SaaS · ERP · Mobile</p>
+        <h1 class="h-xl hero__title" id="hero-title" data-split>I turn complex workflows into simple, human experiences.</h1>
+        <div class="hero__cta">
+          <a class="btn btn--lime" href="#work">See my work <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/><path d="M5 20h14"/></svg></a>
+          <a class="btn btn--glass" href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
-      <div class="contact__pills">
-        <a class="magnet" href="mailto:pranaydesigner03@gmail.com"><span class="btn-pill btn-pill--dark"><span class="magnet__inner">pranaydesigner03@gmail.com</span></span></a>
-        <a class="magnet" href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener"><span class="btn-pill btn-pill--dark"><span class="magnet__inner">LinkedIn <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+    </section>
+
+    <!-- Story: polaroids + highlight card -->
+    <section class="story" id="about" aria-labelledby="about-title">
+      <div class="polaroids">
+        <figure class="polaroid polaroid--a"><span class="tape"></span><img src="assets/img/portrait.webp" alt="Portrait of Pranay."><figcaption>Hi, I'm Pranay</figcaption></figure>
+        <figure class="polaroid polaroid--b"><span class="tape"></span><img src="assets/img/at-work.webp" alt="Pranay designing at his desk." loading="lazy"><figcaption>Designing at Cixcent</figcaption></figure>
       </div>
-      <div class="contact__base">
-        <div><small>Version</small>2026 © Edition</div>
-        <div><small>Local time</small><span data-clock>Hyderabad</span></div>
-        <div><small>Socials</small><span class="contact__socials"><a href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/pranayputhumb" target="_blank" rel="noopener">Behance</a><a href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume</a></span></div>
+      <div>
+        <p class="label reveal" id="about-title">About</p>
+        <div class="story__card reveal" style="margin-top:22px">
+          <p>From <span class="hl">electronics engineering</span> to designing an <span class="hl">enterprise ERP</span> and its mobile apps, every step has been about making complex work feel simple.</p>
+        </div>
+        <div class="story__stats reveal">
+          <div class="stat"><b>15+</b><span>ERP modules designed</span></div>
+          <div class="stat"><b>200+</b><span>Loans 24K screens</span></div>
+        </div>
       </div>
     </section>
+
+    <!-- How I work: halftone stamps on liquid blue -->
+    <section class="ways" id="process" aria-labelledby="ways-title">
+      <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+      <div class="ways__head"><p class="label">In 5 ways</p><h2 class="h-lg" id="ways-title">How I work</h2></div>
+      <div class="stamps">
+        <article class="stamp-wrap"><div class="stamp"><div class="stamp__inner">
+          <div class="stamp__img"><img src="assets/img/ht-research.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="stamp__num">01</p><h3>Research</h3><p>Understand the business before the screen</p>
+        </div></div></article>
+        <article class="stamp-wrap"><div class="stamp"><div class="stamp__inner">
+          <div class="stamp__img"><img src="assets/img/ht-flows.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="stamp__num">02</p><h3>User flows</h3><p>Map every path, status and edge case</p>
+        </div></div></article>
+        <article class="stamp-wrap"><div class="stamp"><div class="stamp__inner">
+          <div class="stamp__img"><img src="assets/img/ht-design.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="stamp__num">03</p><h3>Design</h3><p>Clear UI with reusable Figma components</p>
+        </div></div></article>
+        <article class="stamp-wrap"><div class="stamp"><div class="stamp__inner">
+          <div class="stamp__img"><img src="assets/img/ht-validate.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="stamp__num">04</p><h3>Validate</h3><p>Review with PMs, test in UAT with QA</p>
+        </div></div></article>
+        <article class="stamp-wrap"><div class="stamp"><div class="stamp__inner">
+          <div class="stamp__img"><img src="assets/img/ht-iterate.webp" alt="" loading="lazy" decoding="async"></div>
+          <p class="stamp__num">05</p><h3>Iterate</h3><p>Refine, hand off and improve every sprint</p>
+        </div></div></article>
+      </div>
+    </section>
+
+    <!-- Work: tabs + grid -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__top">
+        <div><p class="label reveal">Selected projects</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2></div>
+        <div class="tabs glass" role="tablist" aria-label="Filter projects">
+          <span class="tabs__pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="pro">Professional</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="personal">Personal</button>
+        </div>
+      </div>
+      <div class="grid" style="grid-auto-flow: dense">
+        <article class="card reveal card--wide" data-kind="pro">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/digital-savings.html" aria-label="Digital Savings case study">
+            <span class="card__tag card__tag--pro">Professional</span>
+            <div class="card__media" style="background:#E8EAFF"><img src="assets/img/cover-digital-savings.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">Digital Savings</h3><p class="card__sub">Redeem flow · ERP + mobile app</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+        <article class="card reveal card--phone" data-kind="personal">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/pocketly.html" aria-label="Pocketly case study">
+            <span class="card__tag card__tag--per">Personal</span>
+            <div class="card__media" style="background:#E6F7EC"><img src="assets/img/cover-pocketly.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">Pocketly</h3><p class="card__sub">Money app concept · Mobile</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+        <article class="card reveal" data-kind="pro">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/share-catalogue.html" aria-label="Share Catalogue case study">
+            <span class="card__tag card__tag--pro">Professional</span>
+            <div class="card__media" style="background:#F4EEE6"><img src="assets/img/cover-share-catalogue.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">Share Catalogue</h3><p class="card__sub">Shareable catalogue · Web & mobile</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+        <article class="card reveal" data-kind="pro">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/banner-configuration.html" aria-label="Banner Configuration case study">
+            <span class="card__tag card__tag--pro">Professional</span>
+            <div class="card__media" style="background:#EEF1F7"><img src="assets/img/cover-banner-configuration.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">Banner Configuration</h3><p class="card__sub">Banner publishing · ERP → app</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+        <article class="card reveal card--phone" data-kind="personal">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/gamyam.html" aria-label="TSRTC Gamyam case study">
+            <span class="card__tag card__tag--per">Personal</span>
+            <div class="card__media" style="background:#E7EEFC"><img src="assets/img/cover-gamyam.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">TSRTC Gamyam</h3><p class="card__sub">Bus app redesign · Mobile</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+        <article class="card reveal" data-kind="personal">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/kfc.html" aria-label="KFC Redesign case study">
+            <span class="card__tag card__tag--per">Personal</span>
+            <div class="card__media" style="background:#FBE9E7"><img src="assets/img/cover-kfc.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">KFC Redesign</h3><p class="card__sub">Website redesign concept</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+        <article class="card reveal card--wide" data-kind="personal">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/freshfarm.html" aria-label="Fresh Farm case study">
+            <span class="card__tag card__tag--per">Personal</span>
+            <div class="card__media" style="background:#EBF5E6"><img src="assets/img/cover-freshfarm.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__body"><div><h3 class="card__title">Fresh Farm</h3><p class="card__sub">Organic store website</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Auto-scrolling photo band -->
+    <section class="band" aria-labelledby="band-title">
+      <div class="band__head"><div><p class="label">Off the clock</p><h2 class="h-md" id="band-title" style="margin-top:8px">Cricket on weekends, travel when I can.</h2></div></div>
+      <div class="marquee" aria-hidden="true"><figure><img src="assets/img/place-1.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-2.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-3.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-4.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-5.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-6.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-1.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-2.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-3.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-4.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-5.webp" alt="" loading="lazy" decoding="async"></figure><figure><img src="assets/img/place-6.webp" alt="" loading="lazy" decoding="async"></figure></div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="label" style="color:var(--ink)">Contact</p>
+      <h2 class="h-xl reveal" id="contact-title" style="margin-top:14px">Let's make complex <span class="hl">simple.</span></h2>
+      <div class="contact__row reveal">
+        <a class="btn btn--lime" href="mailto:pranaydesigner03@gmail.com" style="background:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> pranaydesigner03@gmail.com</a>
+        <a class="btn btn--lime" href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener">LinkedIn <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div class="contact__base">
+        <span>© 2026 Pranay Chowdary Puthumbaka</span>
+        <span>Hyderabad · <span data-clock>IST</span></span>
+        <a href="https://pranay-portfolio-five-alpha.vercel.app/" target="_blank" rel="noopener">Classic version ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky bottom dock -->
+  <nav class="dock glass" aria-label="Quick actions">
+    <a class="dock__primary" href="https://drive.google.com/uc?export=download&amp;id=15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C" target="_blank" rel="noopener">Resume <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6"/><path d="M5 20h14"/></svg></a>
+    <a href="mailto:pranaydesigner03@gmail.com" aria-label="Say hi by email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> <span class="dock__label">Say hi</span></a>
+    <button type="button" data-auto aria-pressed="false" aria-label="Auto-scroll the page"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg> <span class="dock__label">Auto-scroll</span></button>
+    <a href="#top" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6"/></svg></a>
+  </nav>
+
+  <!-- Glass design panel: theme + accessibility -->
+  <button class="panel-btn glass" type="button" aria-label="Design settings" aria-expanded="false" aria-controls="design-panel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  <div class="panel glass" id="design-panel" role="dialog" aria-label="Design settings">
+    <h2>Design</h2>
+    <h3>Theme</h3>
+    <div class="swatches">
+      <button class="swatch" type="button" data-pair="lime" aria-label="Lime and blue"><span style="background:#E4F98C"></span><span style="background:#4C54DE"></span></button>
+      <button class="swatch" type="button" data-pair="mint" aria-label="Yellow and green"><span style="background:#FFE58A"></span><span style="background:#22806A"></span></button>
+      <button class="swatch" type="button" data-pair="coral" aria-label="Mint and rose"><span style="background:#CFF5E7"></span><span style="background:#C2416B"></span></button>
+    </div>
+    <h3>Accessibility</h3>
+    <button class="toggle" type="button" data-class="calm">Reduce motion <i></i></button>
+    <button class="toggle" type="button" data-class="hc">High contrast <i></i></button>
+    <button class="toggle" type="button" data-class="big">Larger text <i></i></button>
   </div>
+
   <script src="assets/js/lenis.min.js"></script>
   <script src="assets/js/motion.js"></script>
-  <script>
-    // Local time in Hyderabad for the footer
-    (function () {
-      var el = document.querySelector('[data-clock]'); if (!el) return;
-      function tick() {
-        try { el.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) {}
-      }
-      tick(); setInterval(tick, 30000);
-    })();
-  </script>
 </body>
 </html>
