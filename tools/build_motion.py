@@ -36,9 +36,9 @@ WAYS = [
 # key, title, subtitle, kind, background, phone, wide, cover
 WORK = [
     ('digital-savings', 'Digital Savings', 'Redeem flow · ERP + mobile app', 'pro', '#E8EAFF', False, True, 'cov-digital-savings'),
-    ('pocketly', 'Pocketly', 'Money app concept · Mobile', 'personal', '#E6F7EC', True, False, 'cov-pocketly'),
     ('share-catalogue', 'Share Catalogue', 'Shareable catalogue · Web & mobile', 'pro', '#F4EEE6', False, False, 'cov-share-catalogue'),
     ('banner-configuration', 'Banner Configuration', 'Banner publishing · ERP → app', 'pro', '#EEF1F7', False, False, 'cov-banner-configuration'),
+    ('pocketly', 'Pocketly', 'Money app concept · Mobile', 'personal', '#E6F7EC', True, False, 'cov-pocketly'),
     ('gamyam', 'TSRTC Gamyam', 'Bus app redesign · Mobile', 'personal', '#E7EEFC', True, False, 'cov-gamyam'),
     ('kfc', 'KFC Redesign', 'Website redesign concept', 'personal', '#FBE9E7', False, False, 'cov-kfc'),
     ('freshfarm', 'Fresh Farm', 'Organic store website', 'personal', '#EBF5E6', False, True, 'cov-freshfarm'),
@@ -72,7 +72,7 @@ def build():
         cls = 'card reveal' + (' card--phone' if phone else '') + (' card--wide' if wide else '')
         cards += f'''
         <article class="{cls}" data-kind="{kind}">
-          <a href="{CLASSIC}{key}.html" aria-label="{title} case study">
+          <a href="{key}.html" aria-label="{title} case study">
             {tag}
             <div class="card__media" style="background:{bg}"><img src="assets/img/{cover}.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">{title}</h3><p class="card__sub">{sub}</p></div><span class="card__cta">View case study {I['arrow']}</span></div>
@@ -99,7 +99,7 @@ def build():
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
-  <script>(function(){{var r=document.documentElement,c=null;try{{c=localStorage.getItem('pp2-calm')}}catch(e){{}}r.classList.add('js','has-loader');try{{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward'&&sessionStorage.getItem('pp2-ret')!==null)r.classList.add('returning')}}catch(e){{}}r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')}})();</script>
+  <script>(function(){{var r=document.documentElement,c=null;try{{c=localStorage.getItem('pp2-calm')}}catch(e){{}}r.classList.add('js','has-loader');try{{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward'&&sessionStorage.getItem('pp2-ret')!==null)||localStorage.getItem('pp2-seen')==='1')r.classList.add('returning')}}catch(e){{}}r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')}})();</script>
 </head>
 <body>
   <!-- Welcome screen + intro transition: copied from the classic site (same markup, colours, timing) -->
@@ -267,6 +267,7 @@ def build():
     <button class="toggle" type="button" data-class="calm">Reduce motion <i></i></button>
     <button class="toggle" type="button" data-class="hc">High contrast <i></i></button>
     <button class="toggle" type="button" data-class="big">Larger text <i></i></button>
+    <button class="replay" type="button" data-replay>Replay intro ↺</button>
   </div>
 
   <script src="assets/js/lenis.min.js"></script>

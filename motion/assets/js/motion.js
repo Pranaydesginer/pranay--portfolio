@@ -350,9 +350,10 @@
   // Coming back from a case study: skip the welcome and return to the same spot
   var retY = null;
   try { retY = sessionStorage.getItem('pp2-ret'); sessionStorage.removeItem('pp2-ret'); } catch (e) {}
-  var returning = root.classList.contains('returning') && retY !== null;
+  // Returning visitors (seen the intro before, or back from a case study) skip it
+  var returning = root.classList.contains('returning');
   function landing() {
-    if (returning) return parseFloat(retY) || 0;
+    if (retY !== null) return parseFloat(retY) || 0;
     var id = location.hash.slice(1), el = id && document.getElementById(id);
     if (el && el.closest('main') && window.ppFlowTop) return window.ppFlowTop(el) || 0;
     return 0;
@@ -361,6 +362,7 @@
     if (root.classList.contains('is-ready')) return;
     toTop();
     root.classList.add('is-ready');
+    try { localStorage.setItem('pp2-seen', '1'); } catch (e) {}
     document.dispatchEvent(new Event('pp:ready'));
     var y = landing();
     // wait for the paper-stack layout (runway margins) before jumping
@@ -398,11 +400,11 @@
         if (i === 0) { greetEl.textContent = word; return; }
         greetEl.classList.add('is-swapping');
         later(function () { greetEl.textContent = word; greetEl.classList.remove('is-swapping'); }, 170);
-      }, 700 + i * 380);
+      }, 600 + i * 300);
     });
-    later(function () { intro.classList.add('block-in'); }, 3200);
-    later(function () { intro.classList.add('block-out'); greetEl.textContent = ''; }, 4200);
-    later(endIntro, 4500);
+    later(function () { intro.classList.add('block-in'); }, 2500);
+    later(function () { intro.classList.add('block-out'); greetEl.textContent = ''; }, 3200);
+    later(endIntro, 3500);
   }
   var skipBtn = document.getElementById('introSkip');
   if (skipBtn) skipBtn.addEventListener('click', endIntro);
@@ -440,6 +442,13 @@
     document.addEventListener('keydown', welcomeKeys);
     welcome.addEventListener('click', continueOn);
   }
+
+  /* ---------- Replay intro (design panel) ---------- */
+  var replay = document.querySelector('[data-replay]');
+  if (replay) replay.addEventListener('click', function () {
+    try { localStorage.removeItem('pp2-seen'); sessionStorage.removeItem('pp2-ret'); } catch (e) {}
+    window.location.href = window.location.pathname;
+  });
 
   /* ---------- Curtain into case studies ---------- */
   var curtain = document.querySelector('.curtain');
