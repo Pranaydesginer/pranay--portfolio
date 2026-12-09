@@ -529,7 +529,9 @@ body { overflow-x: clip; }
 
 /* ---------- Paper stack: each section pins, the next slides over it ---------- */
 .stack main > section { position: sticky; top: var(--stick, 0px); transform-origin: 50% 100%; }
-.stack main > section.is-covering { transform: scale(calc(1 - var(--cover, 0) * .06)); border-radius: calc(var(--cover, 0) * 28px); }
+.stack main > section.is-covering { transform: scale(calc(1 - var(--cover, 0) * .06)); }
+.stack main > section { will-change: transform; }
+.sheet-shade { will-change: opacity; }
 .sheet-shade { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #0B0C1E; opacity: calc(var(--cover, 0) * .55); }
 .paper-edge { position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 41; pointer-events: none; background: rgba(255, 255, 255, .75); }
 :root.calm main > section { position: relative !important; transform: none !important; clip-path: none !important; }
@@ -752,3 +754,52 @@ body { overflow-x: clip; }
 @media (max-width: 760px) { .intro__cell { height: 120px; } .intro__label { display: none; } }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 .welcome :focus-visible, .intro :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* =====================================================================
+   v6 — intro in the animated site's palette (same steps and timing as
+   the classic intro: laptop "Welcome", greetings, block, skip)
+   ===================================================================== */
+[data-cl-theme] .welcome, [data-cl-theme] .intro {
+  --bg: #F4F3FF; --surface-2: rgba(255, 255, 255, .62); --text-strong: var(--ink); --muted: #6E7194;
+  --line: rgba(255, 255, 255, .9); --line-dot: rgba(76, 84, 222, .32); --btn: var(--blue); --btn-text: #fff; --accent: var(--blue);
+  --font: var(--body); color: var(--ink);
+  background:
+    radial-gradient(55% 50% at 12% 18%, #D9DBFF 0%, transparent 70%),
+    radial-gradient(45% 45% at 88% 82%, #ECFABB 0%, transparent 70%),
+    radial-gradient(38% 40% at 84% 12%, #FFE1EC 0%, transparent 70%),
+    radial-gradient(40% 40% at 20% 88%, #DDF3FF 0%, transparent 70%),
+    #F4F3FF;
+}
+/* slow drifting glow behind both screens */
+.welcome::before, .intro::before { content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(30% 30% at 50% 50%, rgba(124, 131, 255, .28), transparent 70%); animation: bloom 9s ease-in-out infinite alternate; }
+.welcome, .intro { isolation: isolate; overflow: hidden; }
+
+/* Laptop in ink + lavender */
+.welcome .laptop { filter: drop-shadow(0 22px 30px rgba(40, 44, 120, .18)); }
+.welcome .laptop__screen { background: var(--ink); }
+.welcome .laptop__cam { background: #4A4C70; }
+.welcome .laptop__display { background: #fff; color: var(--blue); font-family: var(--head); }
+.welcome .caret { background: var(--lime-deep); }
+.welcome .laptop__deck { background: linear-gradient(#E6E7FA, #C8CAEC); }
+.welcome .laptop__pad { background: #B7B9E0; }
+.welcome .laptop__keys { opacity: .7; }
+
+/* Enter: blue pill with lime on hover */
+.welcome .enter-btn { padding: 14px 24px; border-radius: 99px; font-family: var(--head); font-weight: 700; box-shadow: 0 12px 26px rgba(76, 84, 222, .35); }
+.welcome .enter-btn:hover { background: var(--lime); color: var(--ink); box-shadow: 0 14px 30px rgba(140, 170, 40, .3); }
+.welcome__hint { color: var(--muted); }
+
+/* Skip: frosted glass pill */
+.welcome__skip, .intro__skip { background: rgba(255, 255, 255, .62); border-color: rgba(255, 255, 255, .95); color: var(--ink);
+  backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 8px 22px rgba(40, 44, 120, .12); }
+.welcome__skip:hover, .intro__skip:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+
+/* Greeting grid: blue hairlines, blue labels, Manrope greeting */
+.intro__label { color: var(--blue); opacity: 0; font-weight: 600; }
+.intro.lines-in .intro__label { opacity: .75; }
+.intro__greet { font-family: var(--head); color: var(--ink); letter-spacing: -.03em; }
+.intro__block { background: linear-gradient(135deg, var(--blue), #8A8FFF); border-radius: 18px; box-shadow: 0 24px 50px rgba(76, 84, 222, .35); }
+.intro__block span { font-family: var(--head); letter-spacing: -.035em; }
+.intro__block span::after { content: ""; display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .5s .25s var(--ease); }
+.intro.block-in .intro__block span::after { transform: scaleX(1); }

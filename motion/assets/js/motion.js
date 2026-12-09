@@ -17,7 +17,7 @@
 
   /* ---------- Smooth scroll ---------- */
   var lenis = null;
-  function startLenis() { if (!lenis && !calm() && window.Lenis) lenis = new window.Lenis({ autoRaf: true, lerp: 0.085 }); }
+  function startLenis() { if (!lenis && !calm() && window.Lenis) lenis = new window.Lenis({ autoRaf: true, lerp: 0.07 }); }
   function stopLenis() { if (lenis) { lenis.destroy(); lenis = null; } }
   startLenis();
   // Hold smooth scroll while the greeting loader plays
@@ -30,7 +30,9 @@
     var sec = el.closest && el.closest('main > section');
     if (!sec) return null;
     var y = sec.parentElement.offsetTop, n = sec.parentElement.firstElementChild;
-    while (n && n !== sec) { if (n.tagName === 'SECTION') y += n.offsetHeight; n = n.nextElementSibling; }
+    function mt(x) { return parseFloat(x.style.marginTop) || 0; }
+    while (n && n !== sec) { if (n.tagName === 'SECTION') y += mt(n) + n.offsetHeight; n = n.nextElementSibling; }
+    y += mt(sec);
     return sec === el ? y : y + (el.offsetTop || 0);
   }
   window.ppFlowTop = flowTop;
@@ -149,7 +151,7 @@
   }
   function step(t) {
     if (!autoOn) return;
-    var dt = lastT ? Math.min(50, t - lastT) : 16; lastT = t;
+    var dt = lastT ? Math.min(120, t - lastT) : 16; lastT = t;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var y = window.scrollY + dt * 0.16; // ~160px per second
     if (y >= max) { window.scrollTo(0, max); stopAuto(); return; }
@@ -540,10 +542,19 @@
     secs.forEach(function (s, i) { if (i) s.style.clipPath = root.classList.contains('stack') && !calm() ? s.style.getPropertyValue('--torn') : 'none'; });
   }
   applyClip();
+  // Extra scroll runway before each sheet: it rises at a reduced speed, so the
+  // paper slide is slow enough to feel (about 1.7x the scroll per sheet)
+  var RUN = 0.7;
+  function runway() { return root.classList.contains('stack') && !calm() ? Math.round(window.innerHeight * RUN) : 0; }
   function layout() {
-    var vh = window.innerHeight;
-    secs.forEach(function (s) { s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px'); });
+    var vh = window.innerHeight, X = runway();
+    secs.forEach(function (s, i) {
+      s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px');
+      if (i) s.style.marginTop = X + 'px';
+    });
+    tops = secs.map(function (s) { return window.ppFlowTop(s); });
   }
+  var tops = [];
   layout();
   window.addEventListener('resize', layout);
   window.addEventListener('load', layout);
@@ -553,19 +564,31 @@
   var lastActive = null;
   (function frame() {
     var vh = window.innerHeight, stacking = root.classList.contains('stack') && !calm();
+    // slow rise: within its runway, each sheet travels the screen height over (screen + runway) of scroll
+    var X = runway(), sy = window.scrollY;
+    for (var j = 1; j < secs.length; j++) {
+      var sec = secs[j];
+      if (!X) { if (sec._tf) { sec._tf = ''; sec.style.transform = ''; } continue; }
+      var T = tops[j];
+      var q = Math.max(0, Math.min(1, (sy - (T - X - vh)) / (vh + X)));
+      var off = vh * (1 - q) - (T - sy);
+      if (sy >= T) off = 0; else if (q <= 0) off = -X;
+      var tf = off ? 'translateY(' + off.toFixed(1) + 'px)' : '';
+      if (sec._tf !== tf) { sec._tf = tf; sec.style.transform = tf; }
+    }
     for (var i = 0; i < secs.length; i++) {
       var s = secs[i], next = secs[i + 1], cover = 0;
       if (stacking && next) {
         var t = next.getBoundingClientRect().top;
         cover = Math.max(0, Math.min(1, 1 - t / vh));
       }
-      s.style.setProperty('--cover', cover.toFixed(3));
-      s.classList.toggle('is-covering', cover > 0.001);
+      var cv = cover.toFixed(3);
+      if (s._cv !== cv) { s._cv = cv; s.style.setProperty('--cover', cv); s.classList.toggle('is-covering', cover > 0.001); }
     }
     // active nav: the last section whose natural top has passed the middle of the screen
     if (root.classList.contains('stack') && window.ppFlowTop) {
       var mid = window.scrollY + vh * 0.5, active = null;
-      secs.forEach(function (s) { if (s.id && window.ppFlowTop(s) <= mid) active = s.id; });
+      secs.forEach(function (s, k) { if (s.id && tops[k] <= mid) active = s.id; });
       if (active !== lastActive) {
         lastActive = active;
         navLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + active); });
@@ -574,7 +597,7 @@
     requestAnimationFrame(frame);
   })();
   // the panel's calm toggle turns the stack off and on
-  new MutationObserver(applyClip).observe(root, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(function () { applyClip(); layout(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- Intro stats count up ---------- */
   function countUp() {
