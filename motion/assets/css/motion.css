@@ -803,3 +803,10 @@ body { overflow-x: clip; }
 .intro__block span { font-family: var(--head); letter-spacing: -.035em; }
 .intro__block span::after { content: ""; display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .5s .25s var(--ease); }
 .intro.block-in .intro__block span::after { transform: scaleX(1); }
+/* v6.1 — calmer intro: one flat background, no glows, solid blue card */
+[data-cl-theme] .welcome, [data-cl-theme] .intro { background: #F5F5FC; }
+.welcome::before, .intro::before { content: none; }
+.intro__block { background: var(--blue); box-shadow: 0 18px 40px rgba(76, 84, 222, .22); }
+.welcome .laptop { filter: drop-shadow(0 16px 22px rgba(40, 44, 120, .12)); }
+.welcome .enter-btn { box-shadow: 0 8px 18px rgba(76, 84, 222, .25); }
+.intro__block { border-radius: 0; }
