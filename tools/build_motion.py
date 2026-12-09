@@ -50,6 +50,14 @@ def aurora():
             '<div class="grain" aria-hidden="true"></div>')
 
 
+WORKED = ['ERP24K', 'My Jeweller 24K', 'Store 24K', 'Loans 24K', 'Digital Savings', 'Share Catalogue', 'Banner Configuration']
+# photo tiles above the timeline: left %, top px, rotation, delay
+TILES = [(4, 40, '-8deg', 0), (13, 110, '6deg', 1), (22, 20, '-4deg', 2), (31, 120, '7deg', 3), (40, 50, '-6deg', 4), (49, 130, '4deg', 5)]
+# timeline points: x % along the line, y px from the top of the 430px box, label, sub, year, delay
+POINTS = [(6, 350, 'B.Tech, ECE', 'Bharat Institute', '2021', 0), (40, 350, 'Graduated', 'B.Tech complete', '2025', 1),
+          (60, 350, 'UI/UX Design Intern', 'Beetsl Soft Solutions', 'Aug 2025', 2), (88, 200, 'Product Designer', 'Cixcent Technologies', 'Feb 2026', 3)]
+
+
 def liquid():
     return ('<div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
             '<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>'
@@ -76,6 +84,13 @@ def build():
           </a>
         </article>'''
 
+    worked = ''.join(f'<span>{w}</span>' for w in WORKED)
+    tiles = ''.join(f'<span class="ptile" style="left:{x}%;top:{y}px;--r:{r};--d:{d}"><img src="assets/img/place-{d+1}.webp" alt="" loading="lazy"></span>' for x, y, r, d in TILES)
+    points = ''
+    for x, y, label, sub, year, d in POINTS:
+        points += f'<span class="tdot" style="left:{x}%;top:{y}px;--d:{d}"></span>'
+        points += f'<span class="tlabel" style="left:{x}%;top:{y - 58}px;--d:{d}">{label}<small>{sub}</small></span>'
+        points += f'<span class="tyear" style="left:{x}%">{year}</span>' if y > 300 else f'<span class="tyear" style="left:{x}%;bottom:auto;top:{y + 16}px">{year}</span>'
     places = ''.join(f'<figure><img src="assets/img/place-{i}.webp" alt="" loading="lazy" decoding="async"></figure>' for i in range(1, 7))
 
     html = f'''<!DOCTYPE html>
@@ -109,40 +124,51 @@ def build():
   </header>
 
   <main>
-    <!-- Hero: liquid-blue motion background -->
-    <section class="hero hero--aurora" id="top" aria-labelledby="hero-title">
+    <!-- Hero: chat on the left, intro card on the right -->
+    <section class="hero2" id="top" aria-labelledby="hero-title">
       {aurora()}
-      <span class="chip-float chip-float--a glass"><b>01</b>Requirements</span>
-      <span class="chip-float chip-float--b glass"><b>02</b>User flows</span>
-      <span class="chip-float chip-float--c glass"><b>03</b>High-fidelity UI</span>
-      <span class="chip-float chip-float--d glass"><b>04</b>Dev handoff</span>
-      <div class="hero__inner">
-        <span class="hero__hi glass"><img src="assets/img/portrait.webp" alt="">Hi, I'm Pranay 👋</span>
-        <p class="label">Product Designer · B2B SaaS · ERP · Mobile</p>
-        <h1 class="h-xl hero__title" id="hero-title" data-split>I turn <span class="hl">complex workflows</span> into simple, human experiences.</h1>
-        <div class="hero__cta">
-          <a class="btn btn--lime" href="#work">See my work {I['down']}</a>
-          <a class="btn btn--glass" href="{RESUME}" target="_blank" rel="noopener">Resume {I['arrow']}</a>
+      <div class="hero2__grid">
+        <aside class="chat glass" aria-label="Chat with Pranay">
+          <div class="chat__head"><img src="assets/img/portrait.webp" alt=""><div><b>Pranay</b><small>online · usually replies fast</small></div></div>
+          <div class="chat__log" aria-live="polite"></div>
+          <div class="chat__chips"></div>
+          <form class="chat__input" data-email="{EMAIL}">
+            <input type="text" name="msg" placeholder="Say hi, it opens as an email" aria-label="Your message">
+            <button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+          </form>
+        </aside>
+
+        <div class="intro-card">
+          <p class="intro-card__note">Complex in.<br>Simple out.</p>
+          <img class="intro-card__sticker" src="assets/img/portrait.webp" alt="Pranay">
+          <h1 class="sr-only" id="hero-title">Pranay Chowdary Puthumbaka, Product Designer</h1>
+          <p class="line">I'm <mark>pranay</mark>, a <b>product designer</b> in <b>hyderabad</b> 💼</p>
+          <p class="line">I went from <s>electronics engineering</s> → <b>product design</b> 🎓, because I kept asking why some products feel effortless.</p>
+          <p class="line">These days I design an <b>enterprise ERP</b> <span class="sticker"><img src="assets/img/cover-digital-savings.webp" alt=""></span> for jewellery retail, its <b>customer and store apps</b> <span class="sticker sticker--phone"><img src="assets/img/cover-ds-app.webp" alt=""></span> and <b>fintech tools</b> at <b>Cixcent</b>.</p>
+          <p class="line">Give me a messy workflow and a deadline, and <span class="pink">I'll make it simple.</span></p>
+          <div class="worked" aria-label="Products I have worked on">
+            <span class="worked__label">Worked on</span>
+            <div class="worked__track">{worked}{worked}</div>
+          </div>
+          <span class="ball" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
     </section>
 
-    <!-- Story: polaroids + highlight card -->
-    <section class="story bloom" id="about" aria-labelledby="about-title">
-      <div class="polaroids">
-        <figure class="polaroid polaroid--a"><span class="tape"></span><img src="assets/img/portrait.webp" alt="Portrait of Pranay."><figcaption>Hi, I'm Pranay</figcaption></figure>
-        <figure class="polaroid polaroid--b"><span class="tape"></span><img src="assets/img/at-work.webp" alt="Pranay designing at his desk." loading="lazy"><figcaption>Designing at Cixcent</figcaption></figure>
+    <!-- History timeline -->
+    <section class="history" id="about" aria-labelledby="about-title">
+      <p class="label reveal">About</p>
+      <h2 class="history__title reveal" id="about-title" style="margin-top:10px"><span>a quick history</span> of how I got here.</h2>
+      <div class="history__wrap">
+        <div class="history__inner">
+          {tiles}
+          <svg class="history__svg" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190 H760 C 900 190, 920 40, 1060 40 S 1140 40, 1200 40" pathLength="1"/></svg>
+          {points}
+        </div>
       </div>
-      <div>
-        <p class="label reveal" id="about-title">About</p>
-        <div class="story__card glass-card reveal" style="margin-top:22px">
-          <p>From <span class="hl">electronics engineering</span> to designing an <span class="hl">enterprise ERP</span> and its mobile apps, every step has been about making complex work feel simple.</p>
-        </div>
-        <div class="story__stats reveal">
-          <div class="stat glass-card"><b>15+</b><span>ERP modules designed</span></div>
-          <div class="stat glass-card"><b>200+</b><span>Loans 24K screens</span></div>
-        </div>
+      <div class="history__stats reveal">
+        <div class="stat glass-card"><b>15+</b><span>ERP modules designed</span></div>
+        <div class="stat glass-card"><b>200+</b><span>Loans 24K screens</span></div>
       </div>
     </section>
 

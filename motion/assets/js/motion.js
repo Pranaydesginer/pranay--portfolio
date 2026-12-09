@@ -49,7 +49,7 @@
   /* ---------- Progress line, dock, parallax ---------- */
   var bar = document.querySelector('.topbar__progress span');
   var dock = document.querySelector('.dock');
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero, .hero2');
   var polA = document.querySelector('.polaroid--a'), polB = document.querySelector('.polaroid--b');
   var story = document.querySelector('.story');
   function frame() {
@@ -186,4 +186,135 @@
   var clock = document.querySelector('[data-clock]');
   function tick() { if (!clock) return; try { clock.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) {} }
   tick(); setInterval(tick, 30000);
+})();
+
+/* =====================================================================
+   v3 — chat hero, intro lines, history timeline
+   ===================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('calm'); }
+  var RESUME = 'https://drive.google.com/uc?export=download&id=15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C';
+  var RESUME_VIEW = 'https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing';
+  var EMAIL = 'pranaydesigner03@gmail.com';
+
+  /* ---------- Intro card: lines light up one by one ---------- */
+  var lines = document.querySelectorAll('.intro-card .line');
+  lines.forEach(function (l, i) {
+    if (calm()) l.classList.add('is-lit');
+    else setTimeout(function () { l.classList.add('is-lit'); }, 500 + i * 650);
+  });
+
+  /* ---------- Chat ---------- */
+  var log = document.querySelector('.chat__log');
+  var chips = document.querySelector('.chat__chips');
+  var form = document.querySelector('.chat__input');
+  if (!log) return;
+  function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function scrollLog() { log.scrollTop = log.scrollHeight; }
+  function bubble(who, html) {
+    var m = document.createElement('div');
+    m.className = 'msg msg--' + who;
+    m.innerHTML = html + '<time>' + now() + '</time>';
+    log.appendChild(m); scrollLog();
+    m.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy email'; }, 1800); };
+        try { navigator.clipboard.writeText(EMAIL).then(done, done); } catch (e) { done(); }
+      });
+    });
+    return m;
+  }
+  var FILE = '<a class="file" href="' + RESUME + '" target="_blank" rel="noopener" aria-label="Download Pranay\'s resume">' +
+    '<span class="file__preview"><b>Pranay Puthumbaka</b><i></i><i></i><i></i><i></i></span>' +
+    '<span class="file__row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>' +
+    '<span class="file__name">Pranay Resume.pdf<small>PDF · opens in Google Drive</small></span>' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></span></a>';
+  var EMAIL_MSG = 'or email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br><button class="msg__copy" type="button" data-copy>Copy email</button>';
+  var SCRIPT = [
+    ['me', 'hey, what do you do?'],
+    ['them', 'I make complicated workflows feel simple 🙂'],
+    ['me', 'nice, I could use someone like that.'],
+    ['them', FILE + 'here you go, my resume!'],
+    ['them', EMAIL_MSG]
+  ];
+  var ANSWERS = {
+    'are you open to work?': 'Yes! Full-time Product Designer, UX Designer and User Researcher roles, and freelance projects.',
+    'what can you do?': 'Requirements → user flows → wireframes → high-fidelity UI → dev handoff. Mostly <b>B2B SaaS, ERP and mobile apps</b>.',
+    'where are you based?': 'Hyderabad, India 📍',
+    'show me your work': 'Here you go, my projects are right below 👇',
+    'download resume': FILE + 'one tap and it\'s yours.'
+  };
+  function typingThen(fn, ms) {
+    if (calm()) { fn(); return; }
+    var t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<span></span><span></span><span></span>';
+    log.appendChild(t); scrollLog();
+    setTimeout(function () { t.remove(); fn(); }, ms || 900);
+  }
+  function showChips(list) {
+    chips.innerHTML = '';
+    list.forEach(function (q, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip-q'; b.textContent = q;
+      b.style.animationDelay = (i * 0.06) + 's';
+      b.addEventListener('click', function () { ask(q); });
+      chips.appendChild(b);
+    });
+  }
+  function ask(q) {
+    chips.innerHTML = '';
+    if (q === 'know more about me') {
+      bubble('me', q);
+      typingThen(function () { bubble('them', 'Sure, what would you like to know?'); showChips(Object.keys(ANSWERS)); }, 700);
+      return;
+    }
+    bubble('me', q);
+    typingThen(function () {
+      bubble('them', ANSWERS[q] || 'Ask me anything by email 🙂');
+      if (q === 'show me your work') {
+        setTimeout(function () { var w = document.getElementById('work'); if (w) w.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); }, 600);
+      }
+      showChips(Object.keys(ANSWERS).filter(function (k) { return k !== q; }).slice(0, 4));
+    }, 800);
+  }
+  function play(i) {
+    if (i >= SCRIPT.length) { showChips(['know more about me']); return; }
+    var item = SCRIPT[i];
+    var next = function () { setTimeout(function () { play(i + 1); }, calm() ? 0 : 450); };
+    if (item[0] === 'them') typingThen(function () { bubble('them', item[1]); next(); }, i === 3 ? 1200 : 900);
+    else { bubble('me', item[1]); next(); }
+  }
+  setTimeout(function () { play(0); }, calm() ? 0 : 700);
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = form.querySelector('input'); var text = input.value.trim();
+      if (text) bubble('me', text.replace(/[<>&]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]; }));
+      var url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Hi Pranay') + '&body=' + encodeURIComponent(text || 'Hi Pranay,');
+      input.value = '';
+      typingThen(function () { bubble('them', 'Opening your email app ✉️'); }, 600);
+      setTimeout(function () { window.location.href = url; }, 900);
+    });
+  }
+
+  /* ---------- History: the line draws itself as you scroll ---------- */
+  var hist = document.querySelector('.history');
+  var path = hist && hist.querySelector('.history__svg path');
+  if (path) {
+    path.style.strokeDasharray = '1'; path.style.strokeDashoffset = calm() ? '0' : '1';
+    (function draw() {
+      if (!calm()) {
+        var r = hist.getBoundingClientRect(), vh = window.innerHeight;
+        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.9)));
+        path.style.strokeDashoffset = String(1 - p);
+      } else path.style.strokeDashoffset = '0';
+      requestAnimationFrame(draw);
+    })();
+  }
+  /* reveal for the history block */
+  if (hist && 'IntersectionObserver' in window) {
+    var hio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hist.classList.add('is-in'); hio.disconnect(); } }); }, { threshold: 0.25 });
+    hio.observe(hist);
+  } else if (hist) hist.classList.add('is-in');
 })();
