@@ -45,6 +45,11 @@ WORK = [
 ]
 
 
+def aurora():
+    return ('<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
+            '<div class="grain" aria-hidden="true"></div>')
+
+
 def liquid():
     return ('<div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'
             '<div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>'
@@ -105,12 +110,16 @@ def build():
 
   <main>
     <!-- Hero: liquid-blue motion background -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      {liquid()}
+    <section class="hero hero--aurora" id="top" aria-labelledby="hero-title">
+      {aurora()}
+      <span class="chip-float chip-float--a glass"><b>01</b>Requirements</span>
+      <span class="chip-float chip-float--b glass"><b>02</b>User flows</span>
+      <span class="chip-float chip-float--c glass"><b>03</b>High-fidelity UI</span>
+      <span class="chip-float chip-float--d glass"><b>04</b>Dev handoff</span>
       <div class="hero__inner">
         <span class="hero__hi glass"><img src="assets/img/portrait.webp" alt="">Hi, I'm Pranay 👋</span>
         <p class="label">Product Designer · B2B SaaS · ERP · Mobile</p>
-        <h1 class="h-xl hero__title" id="hero-title" data-split>I turn complex workflows into simple, human experiences.</h1>
+        <h1 class="h-xl hero__title" id="hero-title" data-split>I turn <span class="hl">complex workflows</span> into simple, human experiences.</h1>
         <div class="hero__cta">
           <a class="btn btn--lime" href="#work">See my work {I['down']}</a>
           <a class="btn btn--glass" href="{RESUME}" target="_blank" rel="noopener">Resume {I['arrow']}</a>
@@ -120,19 +129,19 @@ def build():
     </section>
 
     <!-- Story: polaroids + highlight card -->
-    <section class="story" id="about" aria-labelledby="about-title">
+    <section class="story bloom" id="about" aria-labelledby="about-title">
       <div class="polaroids">
         <figure class="polaroid polaroid--a"><span class="tape"></span><img src="assets/img/portrait.webp" alt="Portrait of Pranay."><figcaption>Hi, I'm Pranay</figcaption></figure>
         <figure class="polaroid polaroid--b"><span class="tape"></span><img src="assets/img/at-work.webp" alt="Pranay designing at his desk." loading="lazy"><figcaption>Designing at Cixcent</figcaption></figure>
       </div>
       <div>
         <p class="label reveal" id="about-title">About</p>
-        <div class="story__card reveal" style="margin-top:22px">
+        <div class="story__card glass-card reveal" style="margin-top:22px">
           <p>From <span class="hl">electronics engineering</span> to designing an <span class="hl">enterprise ERP</span> and its mobile apps, every step has been about making complex work feel simple.</p>
         </div>
         <div class="story__stats reveal">
-          <div class="stat"><b>15+</b><span>ERP modules designed</span></div>
-          <div class="stat"><b>200+</b><span>Loans 24K screens</span></div>
+          <div class="stat glass-card"><b>15+</b><span>ERP modules designed</span></div>
+          <div class="stat glass-card"><b>200+</b><span>Loans 24K screens</span></div>
         </div>
       </div>
     </section>
@@ -140,13 +149,13 @@ def build():
     <!-- How I work: halftone stamps on liquid blue -->
     <section class="ways" id="process" aria-labelledby="ways-title">
       {liquid()}
-      <div class="ways__head"><p class="label">In 5 ways</p><h2 class="h-lg" id="ways-title">How I work</h2></div>
+      <div class="ways__head"><p class="label">In 5 ways</p><h2 class="h-lg glass" id="ways-title" style="color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border-color:rgba(255,255,255,.4)">How I work</h2></div>
       <div class="stamps">{stamps}
       </div>
     </section>
 
     <!-- Work: tabs + grid -->
-    <section class="work" id="work" aria-labelledby="work-title">
+    <section class="work bloom" id="work" aria-labelledby="work-title">
       <div class="work__top">
         <div><p class="label reveal">Selected projects</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2></div>
         <div class="tabs glass" role="tablist" aria-label="Filter projects">
