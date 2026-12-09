@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pranay · Product Designer</title>
+  <meta name="description" content="Animated portfolio of Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/lenis.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+</head>
+<body>
+  <!-- Greeting preloader (first visit) -->
+  <div class="preloader" data-words="Hello|नमस्ते|నమస్కారం|Hola|Bonjour|Ciao" role="status" aria-live="polite">
+    <p class="preloader__word">Hello</p>
+    <svg class="preloader__curve" data-curve="down"><path/></svg>
+    <button class="preloader__skip" type="button">Skip intro →</button>
+  </div>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <!-- Page transition curtain -->
+  <div class="curtain" aria-hidden="true">
+    <svg class="curtain__curve curtain__curve--top" data-curve="up"><path/></svg>
+    <p class="curtain__label">Pranay</p>
+    <svg class="curtain__curve" data-curve="down"><path/></svg>
+  </div>
+
+  <header class="nav nav--light">
+    <a class="logo" href="index.html" data-label="Home" aria-label="Pranay, home">
+      <span class="logo__c">©</span>
+      <span class="logo__roll"><span class="logo__first">Designed by</span><span class="logo__rest">Pranay<span class="dot">.</span></span></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="work.html">Work</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="nav__link nav__link--resume" href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <button class="menu-btn magnet" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="menu-btn__bars magnet__inner"></span></button>
+  <aside class="menu" id="menu" aria-label="Menu">
+    <div>
+      <p class="menu__label">Navigation</p>
+      <ul class="menu__links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="menu__label">Socials</p>
+      <div class="menu__socials">
+        <a href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/pranayputhumb" target="_blank" rel="noopener">Behance</a>
+        <a href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+        <a href="https://pranay-portfolio-five-alpha.vercel.app/" target="_blank" rel="noopener">Classic site</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero__photo"><img src="assets/img/portrait.webp" alt="Portrait of Pranay Chowdary Puthumbaka." fetchpriority="high"></div>
+      <div class="hero__badge">
+        <span>Located<br>in Hyderabad,<br>India</span>
+        <span class="hero__globe" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg></span>
+      </div>
+      <div class="hero__role">
+        <span class="hero__arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 7l10 10M17 8v9H8"/></svg></span>
+        <p style="margin:0">Product Designer<br>B2B SaaS, ERP &amp; mobile apps</p>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track"><p class="marquee__text">Pranay Chowdary Puthumbaka —</p><p class="marquee__text">Pranay Chowdary Puthumbaka —</p></div>
+      </div>
+      <h1 class="sr-only">Pranay Chowdary Puthumbaka, Product Designer</h1>
+    </section>
+
+    <section class="intro" aria-label="About">
+      <p class="intro__lead" data-split>I turn complex workflows into simple, human experiences, taking B2B products from first requirement to release.</p>
+      <p class="intro__side reveal">Product Designer at Cixcent Technologies, designing an enterprise ERP for jewellery retail, its customer and store mobile apps, and fintech tools, with PMs, developers and QA.</p>
+      <div class="intro__btn reveal">
+        <a class="magnet" data-strength="0.4" href="about.html" data-label="About"><span class="btn-round"><span class="magnet__inner">About me</span></span></a>
+      </div>
+    </section>
+
+    <section class="work" aria-label="Recent work">
+      <p class="work__label"><span>Recent work</span><span>Type</span></p>
+      <ul class="plist">
+        <li class="prow" data-index="0" data-kind="pro">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/digital-savings.html" data-label="Digital Savings">
+            <span class="prow__thumb" style="background:#E7ECF7"><img src="assets/img/cover-digital-savings.webp" alt="" loading="lazy" decoding="async"></span>
+            <h3 class="prow__title">Digital Savings</h3>
+            <span class="prow__meta"><span class="prow__tag prow__tag--pro">Professional</span><span>Redeem flow · ERP + mobile app</span></span>
+          </a>
+        </li>
+        <li class="prow" data-index="1" data-kind="pro">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/share-catalogue.html" data-label="Share Catalogue">
+            <span class="prow__thumb" style="background:#F2EBE3"><img src="assets/img/cover-share-catalogue.webp" alt="" loading="lazy" decoding="async"></span>
+            <h3 class="prow__title">Share Catalogue</h3>
+            <span class="prow__meta"><span class="prow__tag prow__tag--pro">Professional</span><span>Shareable catalogue · Web & mobile</span></span>
+          </a>
+        </li>
+        <li class="prow" data-index="2" data-kind="pro">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/banner-configuration.html" data-label="Banner Configuration">
+            <span class="prow__thumb" style="background:#E6EBF2"><img src="assets/img/cover-banner-configuration.webp" alt="" loading="lazy" decoding="async"></span>
+            <h3 class="prow__title">Banner Configuration</h3>
+            <span class="prow__meta"><span class="prow__tag prow__tag--pro">Professional</span><span>Banner publishing · ERP → app</span></span>
+          </a>
+        </li>
+        <li class="prow prow--phone" data-index="3" data-kind="personal">
+          <a href="https://pranay-portfolio-five-alpha.vercel.app/pocketly.html" data-label="Pocketly">
+            <span class="prow__thumb" style="background:#E2F2E8"><img src="assets/img/cover-pocketly.webp" alt="" loading="lazy" decoding="async"></span>
+            <h3 class="prow__title">Pocketly</h3>
+            <span class="prow__meta"><span class="prow__tag">Personal</span><span>Money app concept · Mobile</span></span>
+          </a>
+        </li>
+      </ul>
+      <div class="work__more">
+        <a class="magnet" href="work.html" data-label="Work"><span class="btn-pill"><span class="magnet__inner">More work <sup>7</sup></span></span></a>
+      </div>
+    </section>
+
+    <section class="strips" aria-label="Gallery">
+      <div class="strip strip--a"><div class="strip__item" style="background:#E9E6DF"><img src="assets/img/s1.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#F1E3E1"><img src="assets/img/s2.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#DDE7F3"><img src="assets/img/s3.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#EDE3D8"><img src="assets/img/s4.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E3E2F0"><img src="assets/img/s5.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E2EEDC"><img src="assets/img/s6.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="strip strip--b"><div class="strip__item" style="background:#E8EFE3"><img src="assets/img/s7.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#F2E2E2"><img src="assets/img/s8.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#DFE8E6"><img src="assets/img/s9.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E6E8F4"><img src="assets/img/s10.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#EFEAE2"><img src="assets/img/s11.webp" alt="" loading="lazy" decoding="async"></div><div class="strip__item" style="background:#E4EAF1"><img src="assets/img/s12.webp" alt="" loading="lazy" decoding="async"></div></div>
+    </section>
+  </main>
+  <!-- Floating project preview (desktop) -->
+  <div class="preview" aria-hidden="true"><div class="preview__slider"><div class="preview__slide" style="background:#E7ECF7"><img src="assets/img/cover-digital-savings.webp" alt="" decoding="async"></div><div class="preview__slide" style="background:#F2EBE3"><img src="assets/img/cover-share-catalogue.webp" alt="" decoding="async"></div><div class="preview__slide" style="background:#E6EBF2"><img src="assets/img/cover-banner-configuration.webp" alt="" decoding="async"></div><div class="preview__slide preview__slide--phone" style="background:#E2F2E8"><img src="assets/img/cover-pocketly.webp" alt="" decoding="async"></div></div></div>
+  <div class="preview-cursor" aria-hidden="true"></div>
+  <div class="preview-label" aria-hidden="true">View</div>
+  <div class="footer-wrap" id="contact">
+    <div class="footer-curve" aria-hidden="true"></div>
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title reveal" id="contact-title"><span class="contact__avatar"><img src="assets/img/portrait.webp" alt="" loading="lazy"></span><span>Let's work<br>together</span></h2>
+      <div class="contact__rule">
+        <div class="contact__cta">
+          <a class="magnet" data-strength="0.4" href="mailto:pranaydesigner03@gmail.com" aria-label="Get in touch by email">
+            <span class="btn-round btn-round--blue"><span class="magnet__inner">Get in touch</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="contact__pills">
+        <a class="magnet" href="mailto:pranaydesigner03@gmail.com"><span class="btn-pill btn-pill--dark"><span class="magnet__inner">pranaydesigner03@gmail.com</span></span></a>
+        <a class="magnet" href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener"><span class="btn-pill btn-pill--dark"><span class="magnet__inner">LinkedIn <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></a>
+      </div>
+      <div class="contact__base">
+        <div><small>Version</small>2026 © Edition</div>
+        <div><small>Local time</small><span data-clock>Hyderabad</span></div>
+        <div><small>Socials</small><span class="contact__socials"><a href="https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/pranayputhumb" target="_blank" rel="noopener">Behance</a><a href="https://drive.google.com/file/d/15YdlNEJKuUJEdSD5GdNVbuTQy5E2yW6C/view?usp=sharing" target="_blank" rel="noopener">Resume</a></span></div>
+      </div>
+    </section>
+  </div>
+  <script src="assets/js/lenis.min.js"></script>
+  <script src="assets/js/motion.js"></script>
+  <script>
+    // Local time in Hyderabad for the footer
+    (function () {
+      var el = document.querySelector('[data-clock]'); if (!el) return;
+      function tick() {
+        try { el.textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) {}
+      }
+      tick(); setInterval(tick, 30000);
+    })();
+  </script>
+</body>
+</html>
