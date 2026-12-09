@@ -890,3 +890,6 @@ body { overflow-x: clip; }
   .sel__cursor { right: -1.4em; bottom: -1.5em; }
   .contact__copy { font-size: 12.5px; padding: 9px 14px; }
 }
+/* v7.1 — no photo: clean solid deep blue */
+.contact--photo { background: #262C8C; }
+.cchip--link, .contact__copy { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); }
