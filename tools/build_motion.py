@@ -75,7 +75,7 @@ def build():
           <a href="{CLASSIC}{key}.html" aria-label="{title} case study">
             {tag}
             <div class="card__media" style="background:{bg}"><img src="assets/img/{cover}.webp" alt="" loading="lazy" decoding="async"></div>
-            <div class="card__body"><div><h3 class="card__title">{title}</h3><p class="card__sub">{sub}</p></div><span class="card__go">{I['arrow']}</span></div>
+            <div class="card__body"><div><h3 class="card__title">{title}</h3><p class="card__sub">{sub}</p></div><span class="card__cta">View case study {I['arrow']}</span></div>
           </a>
         </article>'''
 
@@ -91,10 +91,10 @@ def build():
   <meta name="description" content="Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Noto+Sans+Telugu:wght@700&amp;family=Noto+Sans+Devanagari:wght@700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
-  <script>(function(){{var r=document.documentElement,c=null;try{{c=localStorage.getItem('pp2-calm')}}catch(e){{}}if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('has-loader')}})();</script>
+  <script>(function(){{var r=document.documentElement,c=null;try{{c=localStorage.getItem('pp2-calm')}}catch(e){{}}if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('has-loader','stack')}})();</script>
 </head>
 <body>
   <!-- Greeting loader: plays first, then the curtain lifts onto the site -->
@@ -112,7 +112,7 @@ def build():
   <!-- Page-change curtain for project links -->
   <div class="curtain" aria-hidden="true"><svg class="curtain__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 Q50 -10 100 10 Z"/></svg><span class="curtain__title"></span></div>
   <!-- Cursor label over project cards -->
-  <div class="cursor-view" aria-hidden="true"><span>View case</span></div>
+  <div class="cursor-view" aria-hidden="true"><span>View case<br>study</span></div>
   <a class="sr-only" href="#process">Skip to content</a>
 
   <!-- Sticky glass top bar with scroll progress -->
@@ -152,11 +152,18 @@ def build():
           <p class="line">I went from <s>electronics engineering</s> → <b>product design</b> 🎓, because I kept asking why some products feel effortless.</p>
           <p class="line">These days I design an <b>enterprise ERP</b> <span class="sticker"><img src="assets/img/cover-digital-savings.webp" alt=""></span> for jewellery retail, its <b>customer and store apps</b> <span class="sticker sticker--phone"><img src="assets/img/cover-ds-app.webp" alt=""></span> and <b>fintech tools</b> at <b>Cixcent</b>.</p>
           <p class="line">Give me a messy workflow and a deadline, and <span class="pink">I'll make it simple.</span></p>
+          <div class="intro-stats">
+            <div class="istat"><b data-to="15">15</b><b>+</b><span>ERP modules<br>designed</span></div>
+            <div class="istat"><b data-to="200">200</b><b>+</b><span>Loans 24K<br>screens</span></div>
+          </div>
           <div class="worked" aria-label="Products I have worked on">
             <span class="worked__label">Worked on</span>
             <div class="worked__track">{worked}{worked}</div>
           </div>
-          <span class="ball" aria-hidden="true"></span>
+          <div class="cricket" aria-hidden="true">
+            <svg class="bat" viewBox="0 0 46 168"><rect x="18" y="0" width="10" height="52" rx="5" fill="#4148D6"/><path d="M18 10h10M18 18h10M18 26h10M18 34h10M18 42h10" stroke="#2A2F9E" stroke-width="2"/><path d="M15 50h16l2 6H13z" fill="#C9A267"/><path d="M8 56h30v100a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#EBCB8F"/><path d="M23 60v100" stroke="#D2AF71" stroke-width="2.5"/><path d="M8 136h30" stroke="#C1272D" stroke-width="6"/></svg>
+            <span class="ball"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -172,7 +179,7 @@ def build():
     <!-- Work: tabs + grid -->
     <section class="work bloom" id="work" aria-labelledby="work-title">
       <div class="work__top">
-        <div><p class="label reveal">Selected projects</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2></div>
+        <div><p class="label reveal">Selected projects · 07</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2><p class="work__hint reveal">Real products from Cixcent, plus concepts I made for fun. Tap any card for the full case study.</p></div>
         <div class="tabs glass" role="tablist" aria-label="Filter projects">
           <span class="tabs__pill" aria-hidden="true"></span>
           <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>

@@ -548,3 +548,84 @@ button { font: inherit; color: inherit; }
 .work .card a { display: flex; flex-direction: column; height: 100%; }
 .work .card .card__media { flex: 1 0 auto; }
 @media (max-width: 760px) { .card--wide .card__media img { object-position: left top; } }
+
+/* =====================================================================
+   v5 — paper-stack section transitions, highlighted work section,
+   new loader colours, bat + ball, intro stats, View case study
+   ===================================================================== */
+body { overflow-x: clip; }
+
+/* ---------- Paper stack: each section pins, the next slides over it ---------- */
+.stack main > section { position: sticky; top: var(--stick, 0px); transform-origin: 50% 100%; }
+.stack main > section.is-covering { transform: scale(calc(1 - var(--cover, 0) * .06)); border-radius: calc(var(--cover, 0) * 28px); }
+.sheet-shade { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #0B0C1E; opacity: calc(var(--cover, 0) * .55); }
+.paper-edge { position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 41; pointer-events: none; background: rgba(255, 255, 255, .75); }
+:root.calm main > section { position: relative !important; transform: none !important; clip-path: none !important; }
+:root.calm .sheet-shade, :root.calm .paper-edge { display: none; }
+
+/* ---------- Highlighted work section (dark sheet) ---------- */
+.work { max-width: none; margin: 0; padding: 150px max(var(--pad), calc((100% - 1320px) / 2)) 130px; background: #12142B; color: #fff; }
+.work .label { color: #E4F98C; }
+.work .h-lg { color: #fff; }
+.work .h-lg .hl { color: #A9AEFF; }
+.work__hint { margin: 14px 0 0; max-width: 520px; color: rgba(255, 255, 255, .62); font-size: 16px; }
+.work .tabs { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); box-shadow: none; }
+.work .tabs button { color: rgba(255, 255, 255, .8); }
+.work .tabs button[aria-selected="true"] { color: #12142B; }
+.work .tabs__pill { background: #E4F98C; }
+.work.bloom::before { background: radial-gradient(circle, rgba(105, 112, 255, .35), transparent 68%); }
+.work.bloom::after { background: radial-gradient(circle, rgba(228, 249, 140, .16), transparent 66%); }
+.work .card { border: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 50px rgba(0, 0, 0, .35); }
+.work .card:hover { box-shadow: 0 0 0 2px #E4F98C, 0 30px 70px rgba(0, 0, 0, .45); }
+.work .card__title { color: #15172E; }
+.card__cta { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 10px 16px; border-radius: 99px; background: #EEF0FF; color: #4148D6; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .3s, color .3s, gap .3s; }
+.card:hover .card__cta { background: #4148D6; color: #fff; gap: 12px; }
+.card__body { gap: 14px; }
+@media (max-width: 760px) { .card__cta { padding: 9px 13px; font-size: 13px; } }
+.cursor-view { width: 118px; height: 118px; margin: -59px 0 0 -59px; background: #E4F98C; color: #12142B; text-align: center; line-height: 1.25; font-weight: 700; }
+
+/* ---------- Loader: ink + cream instead of blue + lime ---------- */
+.has-loader .loader { background: #101226; }
+.loader__blobs i { opacity: .45; }
+.loader__blobs i:nth-child(1) { background: #3B3FA8; }
+.loader__blobs i:nth-child(2) { background: #6B3F7A; }
+.loader__blobs i:nth-child(3) { background: #2E6C78; }
+.loader__dot { background: #FFB38A; animation-name: pulse2; }
+@keyframes pulse2 { 0% { box-shadow: 0 0 0 0 rgba(255, 179, 138, .6); } 70%, 100% { box-shadow: 0 0 0 .25em rgba(255, 179, 138, 0); } }
+.loader__corner b { color: #FFB38A; }
+.loader__welcome { background: #F7F3EA; }
+.loader__welcome span { color: #4148D6; }
+.loader__curve { fill: #F7F3EA; }
+
+/* ---------- Intro stats ---------- */
+.intro-card .line:last-of-type { margin-bottom: 18px; padding-bottom: 0; }
+.intro-stats { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: auto; padding-bottom: 28px; }
+.istat { display: flex; align-items: center; gap: 2px; padding: 12px 20px 12px 18px; border-radius: 18px; background: rgba(255, 255, 255, .75); border: 1px solid rgba(65, 72, 214, .14); box-shadow: 0 10px 24px rgba(40, 44, 120, .08); }
+.istat b { font-family: var(--head); font-size: 34px; font-weight: 700; letter-spacing: -.03em; color: #4148D6; line-height: 1; font-variant-numeric: tabular-nums; }
+.istat span { margin-left: 12px; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 1000px) { .intro-card .line:last-of-type { margin-bottom: 16px; } .intro-stats { margin-bottom: 24px; padding-bottom: 0; } .istat { padding: 10px 14px; } .istat b { font-size: 28px; } }
+
+/* ---------- Bat + ball ---------- */
+.cricket { position: absolute; right: 40px; bottom: 76px; width: 150px; height: 170px; z-index: 2; pointer-events: none; }
+.cricket .bat { position: absolute; right: 8px; bottom: 6px; width: 34px; height: 128px; transform-origin: 50% 6%; transform: rotate(28deg); animation: swing 1.8s cubic-bezier(.5, 0, .3, 1) infinite; filter: drop-shadow(0 8px 10px rgba(20, 24, 80, .25)); }
+.cricket .ball { position: absolute; right: auto; left: 10px; top: auto; bottom: 8px; width: 46px; height: 46px; animation: hit 1.8s cubic-bezier(.5, 0, .5, 1) infinite; }
+@keyframes swing { 0%, 55% { transform: rotate(28deg); } 72% { transform: rotate(-38deg); } 100% { transform: rotate(28deg); } }
+@keyframes hit { 0% { transform: translate(0, 0); } 30% { transform: translate(14px, -70px) scale(.96, 1.04); } 62% { transform: translate(40px, -4px) scale(1.06, .94); } 80% { transform: translate(-6px, -54px); } 100% { transform: translate(0, 0); } }
+@media (max-width: 1000px) { .cricket { right: 18px; top: 120px; bottom: auto; width: 120px; height: 140px; transform: scale(.8); transform-origin: top right; } }
+:root.calm .cricket .bat, :root.calm .cricket .ball { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cricket .bat, .cricket .ball { animation: none; } }
+/* v5 fixes: solid white cards on the dark work sheet; compact stats on phones; bigger bat */
+.work .card { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.work .card__sub { color: #5E6280; }
+@media (max-width: 1000px) {
+  .intro-stats { flex-wrap: nowrap; gap: 10px; }
+  .istat { flex: 1 1 0; min-width: 0; padding: 10px 12px; }
+  .istat b { font-size: 24px; }
+  .istat span { margin-left: 8px; font-size: 10.5px; letter-spacing: .04em; }
+}
+.cricket { width: 170px; height: 200px; }
+.cricket .bat { width: 46px; height: 168px; }
+.cricket .ball { width: 50px; height: 50px; }
+@media (max-width: 1000px) { .cricket { transform: scale(.62); right: 6px; top: 110px; } }
+.loader__greet span { font-family: Manrope, "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif; letter-spacing: 0; }
+@media (max-width: 1000px) { .cricket { transform: scale(.52); right: 4px; top: 22px; } }

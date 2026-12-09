@@ -25,7 +25,19 @@
     lenis.stop();
     document.addEventListener('pp:ready', function () { if (lenis) lenis.start(); }, { once: true });
   }
+  // Sections pin (paper stack), so measure their natural position from the flow, not the screen
+  function flowTop(el) {
+    var sec = el.closest && el.closest('main > section');
+    if (!sec) return null;
+    var y = sec.parentElement.offsetTop, n = sec.parentElement.firstElementChild;
+    while (n && n !== sec) { if (n.tagName === 'SECTION') y += n.offsetHeight; n = n.nextElementSibling; }
+    return sec === el ? y : y + (el.offsetTop || 0);
+  }
+  window.ppFlowTop = flowTop;
+  window.ppScrollTo = function (el) { scrollToEl(el); };
   function scrollToEl(el, opts) {
+    var ft = (typeof el === 'number') ? null : flowTop(el);
+    if (ft !== null && root.classList.contains('stack')) { el = ft; opts = Object.assign({ offset: 0 }, opts || {}); }
     if (lenis) lenis.scrollTo(el, Object.assign({ offset: -84 }, opts || {}));
     else { var y = (typeof el === 'number') ? el : el.getBoundingClientRect().top + window.scrollY - 84; window.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' }); }
   }
@@ -83,7 +95,7 @@
 
   /* ---------- Active section in the top bar ---------- */
   var navLinks = document.querySelectorAll('.topbar__nav a[href^="#"]');
-  if ('IntersectionObserver' in window) {
+  if (!root.classList.contains('stack') && 'IntersectionObserver' in window) {
     var secIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -283,7 +295,7 @@
     typingThen(function () {
       bubble('them', ANSWERS[q] || 'Ask me anything by email 🙂');
       if (q === 'show me your work') {
-        setTimeout(function () { var w = document.getElementById('work'); if (w) w.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); }, 600);
+        setTimeout(function () { var w = document.getElementById('work'); if (w && window.ppScrollTo) window.ppScrollTo(w); }, 600);
       }
       showChips(Object.keys(ANSWERS).filter(function (k) { return k !== q; }).slice(0, 4));
     }, 800);
@@ -444,4 +456,94 @@
     root.style.setProperty('--skew', skew.toFixed(2) + 'deg');
     requestAnimationFrame(loop);
   })();
+})();
+
+/* =====================================================================
+   v5 — paper-stack transitions, active nav for pinned sections,
+   intro stats count-up
+   ===================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('calm'); }
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+
+  /* ---------- Paper stack ---------- */
+  // seeded jitter so the torn edge looks hand-cut but stays the same on every visit
+  function rand(seed) { var x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+  function tornPolygon(i, thick) {
+    var top = [], bottom = [], steps = 44;
+    for (var k = 0; k <= steps; k++) {
+      var x = (k / steps * 100).toFixed(2) + '%';
+      var y = 2 + rand(i * 100 + k) * 14;
+      top.push(x + ' ' + y.toFixed(1) + 'px');
+      bottom.unshift(x + ' ' + (y + thick + rand(i * 50 + k) * 4).toFixed(1) + 'px');
+    }
+    return { top: top, bottom: bottom };
+  }
+  secs.forEach(function (s, i) {
+    s.style.zIndex = String(i + 1);
+    var shade = document.createElement('div'); shade.className = 'sheet-shade'; shade.setAttribute('aria-hidden', 'true');
+    s.appendChild(shade);
+    if (i === 0) return;
+    var p = tornPolygon(i, 5);
+    s.style.setProperty('--torn', 'polygon(' + p.top.join(',') + ',100% 100%,0% 100%)');
+    var edge = document.createElement('div'); edge.className = 'paper-edge'; edge.setAttribute('aria-hidden', 'true');
+    edge.style.clipPath = 'polygon(' + p.top.concat(p.bottom).join(',') + ')';
+    s.appendChild(edge);
+  });
+  function applyClip() {
+    secs.forEach(function (s, i) { if (i) s.style.clipPath = root.classList.contains('stack') && !calm() ? s.style.getPropertyValue('--torn') : 'none'; });
+  }
+  applyClip();
+  function layout() {
+    var vh = window.innerHeight;
+    secs.forEach(function (s) { s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px'); });
+  }
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(layout); secs.forEach(function (s) { ro.observe(s); }); }
+
+  var navLinks = document.querySelectorAll('.topbar__nav a[href^="#"]');
+  var lastActive = null;
+  (function frame() {
+    var vh = window.innerHeight, stacking = root.classList.contains('stack') && !calm();
+    for (var i = 0; i < secs.length; i++) {
+      var s = secs[i], next = secs[i + 1], cover = 0;
+      if (stacking && next) {
+        var t = next.getBoundingClientRect().top;
+        cover = Math.max(0, Math.min(1, 1 - t / vh));
+      }
+      s.style.setProperty('--cover', cover.toFixed(3));
+      s.classList.toggle('is-covering', cover > 0.001);
+    }
+    // active nav: the last section whose natural top has passed the middle of the screen
+    if (root.classList.contains('stack') && window.ppFlowTop) {
+      var mid = window.scrollY + vh * 0.5, active = null;
+      secs.forEach(function (s) { if (s.id && window.ppFlowTop(s) <= mid) active = s.id; });
+      if (active !== lastActive) {
+        lastActive = active;
+        navLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + active); });
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+  // the panel's calm toggle turns the stack off and on
+  new MutationObserver(applyClip).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  /* ---------- Intro stats count up ---------- */
+  function countUp() {
+    document.querySelectorAll('.istat b[data-to]').forEach(function (b) {
+      var to = +b.getAttribute('data-to'); if (calm()) { b.textContent = to; return; }
+      var t0 = performance.now();
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / 1600); p = 1 - Math.pow(1 - p, 3);
+        b.textContent = Math.round(to * p);
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }
+  if (root.classList.contains('is-ready')) setTimeout(countUp, 2600);
+  else document.addEventListener('pp:ready', function () { setTimeout(countUp, 2600); }, { once: true });
 })();
