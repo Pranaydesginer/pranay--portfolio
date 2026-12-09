@@ -218,18 +218,26 @@ def build():
       <div class="marquee" aria-hidden="true">{places}{places}</div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p class="label" style="color:var(--ink)">Contact</p>
-      <h2 class="h-xl reveal" id="contact-title" style="margin-top:14px">Let's make complex <span class="hl">simple.</span></h2>
-      <div class="contact__row reveal">
-        <a class="btn btn--lime" href="mailto:{EMAIL}" style="background:#fff">{I['mail']} {EMAIL}</a>
-        <a class="btn btn--lime" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {I['arrow']}</a>
+    <!-- Contact: full-bleed photo, big playful line, stickers (closing screen) -->
+    <section class="contact contact--photo" id="contact" aria-labelledby="contact-title">
+      <img class="contact__bg" src="assets/img/contact-bg.webp" alt="" loading="lazy" decoding="async">
+      <div class="contact__veil" aria-hidden="true"></div>
+      <div class="contact__stage">
+        <a class="tag-resume" href="{RESUME_DL}" target="_blank" rel="noopener">Download resume <span class="eyes" aria-hidden="true"><i><b></b></i><i><b></b></i></span></a>
+        <h2 class="contact__title" id="contact-title">Let's make <span class="sticker-star" aria-hidden="true">✦</span> complex<br>things <span class="sel"><span class="sel__word">simple</span><i></i><i></i><i></i><i></i><span class="sel__cursor" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.5L10 21z" fill="#E4F98C" stroke="#15162B" stroke-width="1.5" stroke-linejoin="round"/></svg><em>Pranay</em></span></span>.</h2>
+        <div class="contact__chips">
+          <span class="cchip"><span>Say hi at <b>{EMAIL}</b></span><button type="button" data-copy-email="{EMAIL}">copy</button></span>
+          <a class="cchip cchip--link" href="{LINKEDIN}" target="_blank" rel="noopener">Connect on LinkedIn {I['arrow']}</a>
+        </div>
       </div>
-      <div class="contact__base">
-        <span>© 2026 Pranay Chowdary Puthumbaka</span>
-        <span>Hyderabad · <span data-clock>IST</span></span>
-        <a href="{CLASSIC}" target="_blank" rel="noopener">Classic version ↗</a>
+      <div class="contact__foot">
+        <a class="contact__classic" href="{CLASSIC}" target="_blank" rel="noopener">Classic version ↗</a>
+        <span class="contact__copy">© 2026 Pranay Chowdary <span aria-hidden="true">·</span> Hyderabad <span data-clock>IST</span></span>
+        <span class="contact__social">
+          <a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{I['in']}</a>
+          <a href="{BEHANCE}" target="_blank" rel="noopener" aria-label="Behance">{I['be']}</a>
+          <a href="mailto:{EMAIL}" aria-label="Email">{I['mail']}</a>
+        </span>
       </div>
     </section>
   </main>

@@ -465,7 +465,7 @@
   }
 
   /* ---------- Section headings: words rise in ---------- */
-  var heads = document.querySelectorAll('#work-title, #band-title, #contact-title');
+  var heads = document.querySelectorAll('#work-title, #band-title');
   heads.forEach(function (el) {
     var i = 0;
     (function walk(node) {
@@ -613,4 +613,36 @@
   }
   if (root.classList.contains('is-ready')) setTimeout(countUp, 2600);
   else document.addEventListener('pp:ready', function () { setTimeout(countUp, 2600); }, { once: true });
+})();
+
+/* =====================================================================
+   v7 — Contact closing screen: reveal, googly eyes, copy email
+   ===================================================================== */
+(function () {
+  'use strict';
+  var c = document.querySelector('.contact--photo'); if (!c) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { c.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.35 });
+    io.observe(c);
+  } else c.classList.add('is-in');
+
+  // googly eyes follow the pointer
+  var pupils = c.querySelectorAll('.eyes b');
+  window.addEventListener('pointermove', function (e) {
+    pupils.forEach(function (b) {
+      var r = b.parentNode.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var d = Math.hypot(dx, dy) || 1, m = Math.min(4.5, d / 30);
+      b.style.setProperty('--ex', (dx / d * m).toFixed(1) + 'px'); b.style.setProperty('--ey', (dy / d * m).toFixed(1) + 'px');
+    });
+  }, { passive: true });
+
+  // copy email
+  var btn = c.querySelector('[data-copy-email]');
+  if (btn) btn.addEventListener('click', function () {
+    var v = btn.getAttribute('data-copy-email');
+    function ok() { btn.textContent = 'copied ✓'; btn.classList.add('is-done'); setTimeout(function () { btn.textContent = 'copy'; btn.classList.remove('is-done'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(ok, function () { window.location.href = 'mailto:' + v; });
+    else window.location.href = 'mailto:' + v;
+  });
 })();
