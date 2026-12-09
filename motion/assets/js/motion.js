@@ -335,8 +335,16 @@
 
   /* ---------- Welcome screen + intro: same as the classic site ---------- */
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Always land on the homepage after the intro, also inside an embedded preview
+  // where the frame is page-height and the viewer itself had scrolled down to the Enter button
+  function toTop() {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+    if (window.self !== window.top) { try { document.documentElement.scrollIntoView({ block: 'start' }); } catch (e) {} }
+  }
   function ready() {
     if (root.classList.contains('is-ready')) return;
+    toTop();
     root.classList.add('is-ready');
     document.dispatchEvent(new Event('pp:ready'));
   }
@@ -365,7 +373,7 @@
     introRunning = true;
     intro.classList.add('is-active');
     document.addEventListener('keydown', introKeys);
-    if (skipBtn) skipBtn.focus({ preventScroll: true });
+    if (skipBtn && window.self === window.top) skipBtn.focus({ preventScroll: true });
     later(function () { intro.classList.add('lines-in'); }, 60);
     greetings.forEach(function (word, i) {
       later(function () {
