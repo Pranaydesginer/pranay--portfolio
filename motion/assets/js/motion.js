@@ -415,11 +415,11 @@
   if (!welcome || returning) { revealPage(); }
   else {
     var textEl = document.getElementById('welcomeText');
-    var word = 'Welcome', done = false;
+    var word = "hey, I'm Pranay \ud83d\udc4b", done = false;
     if (reducedMotion) textEl.textContent = word;
     else {
       var wi = 0;
-      var typer = setInterval(function () { textEl.textContent = word.slice(0, ++wi); if (wi >= word.length) clearInterval(typer); }, 140);
+      var typer = setInterval(function () { textEl.textContent = Array.from(word).slice(0, ++wi).join(''); if (wi >= Array.from(word).length) clearInterval(typer); }, 140);
     }
     var continueOn = function () {
       if (done) return; done = true;
@@ -486,9 +486,30 @@
       c.addEventListener('pointerenter', function () { if (!calm()) cur.classList.add('is-on'); });
       c.addEventListener('pointerleave', function () { cur.classList.remove('is-on'); });
     });
+    var px = -1, py = -1, chk = 0;
     window.addEventListener('pointermove', function (e) {
-      cur.style.setProperty('--x', e.clientX + 'px'); cur.style.setProperty('--y', e.clientY + 'px');
+      px = e.clientX; py = e.clientY;
+      cur.style.setProperty('--x', px + 'px'); cur.style.setProperty('--y', py + 'px');
     }, { passive: true });
+    /* Scrolling moves cards out from under a still pointer without a pointerleave,
+       so re-check what is under the pointer while the page moves. */
+    var recheck = function () {
+      if (chk || !cur.classList.contains('is-on')) return;
+      chk = requestAnimationFrame(function () {
+        chk = 0;
+        var el = px < 0 ? null : document.elementFromPoint(px, py);
+        if (!el || !el.closest('.work .card')) cur.classList.remove('is-on');
+      });
+    };
+    window.addEventListener('scroll', recheck, { passive: true });
+    window.addEventListener('wheel', recheck, { passive: true });
+    if (lenis && lenis.on) lenis.on('scroll', recheck);
+    var hideCur = function () { cur.classList.remove('is-on'); };
+    document.addEventListener('pointerleave', hideCur);
+    window.addEventListener('blur', hideCur);
+    window.addEventListener('pagehide', hideCur);
+    window.addEventListener('pageshow', hideCur);
+    document.querySelectorAll('.work .card a').forEach(function (a) { a.addEventListener('click', hideCur); });
   }
 
   /* ---------- Magnetic buttons ---------- */

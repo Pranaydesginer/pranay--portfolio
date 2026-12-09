@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234C54DE'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23E4F98C'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}r.classList.add('js','has-loader');try{var nv=navigator,cn=nv.connection||{};if(/[?&]lite/.test(location.search)||cn.saveData||(nv.deviceMemory&&nv.deviceMemory<=3)||((nv.hardwareConcurrency||8)<=4&&matchMedia('(pointer: coarse)').matches))r.classList.add('lite')}catch(e){}try{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward'&&sessionStorage.getItem('pp2-ret')!==null)||localStorage.getItem('pp2-seen')==='1')r.classList.add('returning')}catch(e){}r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')})();</script>
@@ -21,13 +21,11 @@
   <!-- Welcome screen + intro transition: copied from the classic site (same markup, colours, timing) -->
   <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Welcome">
     <div class="welcome__inner">
-      <div class="laptop" aria-hidden="true">
-        <div class="laptop__screen">
-          <span class="laptop__cam"></span>
-          <div class="laptop__display"><span id="welcomeText"></span><span class="caret"></span></div>
-        </div>
-        <div class="laptop__deck"><span class="laptop__keys"></span><span class="laptop__pad"></span></div>
-      </div>
+      <figure class="wpol" aria-hidden="true">
+        <img src="assets/img/portrait.webp" alt="" width="200" height="200">
+        <figcaption><span id="welcomeText"></span><span class="caret"></span></figcaption>
+        <span class="wpol__tape"></span>
+      </figure>
       <button class="enter-btn" id="welcomeEnter" type="button">
         Enter
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg>
@@ -44,10 +42,10 @@
       <span class="intro__line intro__line--right"></span>
       <span class="intro__label intro__label--tl">Pranay Chowdary</span>
       <span class="intro__label intro__label--tr">Product Designer</span>
-      <span class="intro__label intro__label--bl">Designing with AI</span>
+      <span class="intro__label intro__label--bl">Hyderabad, India</span>
       <span class="intro__label intro__label--br">Portfolio · 2026</span>
       <span class="intro__greet" id="introGreet"></span>
-      <span class="intro__block"><span>Welcome.</span></span>
+      <span class="intro__block"><span>glad you're here.</span></span>
     </div>
     <button class="intro__skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">&rarr;</span></button>
   </div>
@@ -87,8 +85,8 @@
         </aside>
 
         <div class="intro-card">
-          <p class="intro-card__note">Complex in.<br>Simple out.</p>
-          <img class="intro-card__sticker" src="assets/img/portrait.webp" alt="Pranay">
+          <p class="intro-card__note">complex in,<br>simple out.</p>
+          <div class="me-tag"><img class="intro-card__sticker" src="assets/img/portrait.webp" alt="Pranay"><span class="hand hand--me" aria-hidden="true"><svg viewBox="0 0 60 34" width="46" height="26"><path d="M58 6C42 2 20 6 8 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 18l4 9 9-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>that's me!</span></div>
           <h1 class="sr-only" id="hero-title">Pranay Chowdary Puthumbaka, Product Designer</h1>
           <p class="line">I'm <mark>pranay</mark>, a <b>product designer</b> in <b>hyderabad</b> 💼</p>
           <p class="line">I went from <s>electronics engineering</s> → <b>product design</b> 🎓, because I kept asking why some products feel effortless.</p>
@@ -105,6 +103,7 @@
           <div class="cricket" aria-hidden="true">
             <svg class="bat" viewBox="0 0 46 168"><rect x="18" y="0" width="10" height="52" rx="5" fill="#4148D6"/><path d="M18 10h10M18 18h10M18 26h10M18 34h10M18 42h10" stroke="#2A2F9E" stroke-width="2"/><path d="M15 50h16l2 6H13z" fill="#C9A267"/><path d="M8 56h30v100a10 10 0 0 1-10 10H18a10 10 0 0 1-10-10z" fill="#EBCB8F"/><path d="M23 60v100" stroke="#D2AF71" stroke-width="2.5"/><path d="M8 136h30" stroke="#C1272D" stroke-width="6"/></svg>
             <span class="ball"></span>
+            <span class="hand hand--cricket">weekends = cricket</span>
           </div>
         </div>
       </div>

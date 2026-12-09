@@ -956,3 +956,29 @@ body { overflow-x: clip; }
   .grid[data-f="pro"] .card--wide .card__media { aspect-ratio: 4 / 3.2; }
   .grid[data-f="pro"] .card--wide .card__media img { object-position: left top; }
 }
+
+/* v11 — human touch: real photo + handwriting instead of stock illustration */
+:root { --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive; }
+.wpol { position: relative; margin: 0; padding: 12px 12px 0; background: #fff; border-radius: 4px; rotate: -3deg;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 22px 44px rgba(40, 44, 120, .18); animation: wpol-in .9s var(--ease, cubic-bezier(.2,.8,.2,1)) both; }
+.wpol img { display: block; width: clamp(170px, 44vw, 210px); height: clamp(170px, 44vw, 210px); object-fit: cover; border-radius: 2px; background: #E8EAFF; }
+.wpol figcaption { min-height: 58px; display: flex; align-items: center; justify-content: center; padding: 4px 6px 8px; font-family: var(--hand); font-size: 30px; font-weight: 700; line-height: 1; color: #2A2F9E; white-space: nowrap; }
+.wpol .caret { height: 24px; background: var(--lime-deep, #9DB82B); }
+.wpol__tape { position: absolute; top: -12px; left: 50%; width: 84px; height: 24px; translate: -50% 0; rotate: 4deg; background: rgba(228, 249, 140, .75); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+@keyframes wpol-in { from { opacity: 0; transform: translateY(18px) rotate(4deg) scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .wpol { animation: none; } }
+
+.intro__block span { font-family: var(--hand); font-weight: 700; letter-spacing: 0; font-size: clamp(40px, 7vw, 66px); }
+
+.intro-card__note { font-family: var(--hand); font-size: 24px; font-weight: 700; letter-spacing: 0; line-height: 1; text-transform: none; color: #4C54DE; rotate: 4deg; text-align: center; }
+.me-tag { position: relative; display: inline-flex; align-items: flex-end; gap: 6px; align-self: flex-start; }
+.hand { font-family: var(--hand); font-weight: 700; color: #4C54DE; line-height: 1; white-space: nowrap; pointer-events: none; }
+.hand--me { display: inline-flex; align-items: flex-end; gap: 2px; margin: 0 0 30px; font-size: 24px; rotate: -6deg; }
+.hand--me svg { margin-bottom: -10px; }
+.hand--cricket { position: absolute; right: 64px; bottom: -6px; font-size: 21px; rotate: -8deg; color: #C1272D; opacity: .9; }
+@media (max-width: 1000px) { .hand--cricket { display: none; } }
+@media (max-width: 760px) {
+  .hand--me { font-size: 22px; margin-bottom: 24px; }
+  /* tiny screenshots inside the sentence are unreadable on a phone; let the words do the work */
+  .intro-card .sticker { display: none; }
+}
