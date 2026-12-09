@@ -10,8 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
+  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('has-loader')})();</script>
 </head>
 <body>
+  <!-- Greeting loader: plays first, then the curtain lifts onto the site -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__blobs"><i></i><i></i><i></i></div>
+    <span class="loader__corner loader__corner--tl">Pranay Chowdary</span>
+    <span class="loader__corner loader__corner--tr">Product Designer</span>
+    <span class="loader__corner loader__corner--bl">Designing with AI</span>
+    <span class="loader__corner loader__corner--br"><b data-count>000</b></span>
+    <p class="loader__greet"><i class="loader__dot"></i><span data-greet>Hello</span></p>
+    <div class="loader__welcome"><span>Welcome.</span></div>
+    <button class="loader__skip" type="button" tabindex="-1">Skip intro &rarr;</button>
+    <svg class="loader__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 0 Q50 20 100 0 Z"/></svg>
+  </div>
+  <!-- Page-change curtain for project links -->
+  <div class="curtain" aria-hidden="true"><svg class="curtain__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 Q50 -10 100 10 Z"/></svg><span class="curtain__title"></span></div>
+  <!-- Cursor label over project cards -->
+  <div class="cursor-view" aria-hidden="true"><span>View case</span></div>
   <a class="sr-only" href="#about">Skip to content</a>
 
   <!-- Sticky glass top bar with scroll progress -->
@@ -120,49 +137,49 @@
         <article class="card reveal card--wide" data-kind="pro">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/digital-savings.html" aria-label="Digital Savings case study">
             <span class="card__tag card__tag--pro">Professional</span>
-            <div class="card__media" style="background:#E8EAFF"><img src="assets/img/cover-digital-savings.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#E8EAFF"><img src="assets/img/cov-digital-savings.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">Digital Savings</h3><p class="card__sub">Redeem flow · ERP + mobile app</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>
         <article class="card reveal card--phone" data-kind="personal">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/pocketly.html" aria-label="Pocketly case study">
             <span class="card__tag card__tag--per">Personal</span>
-            <div class="card__media" style="background:#E6F7EC"><img src="assets/img/cover-pocketly.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#E6F7EC"><img src="assets/img/cov-pocketly.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">Pocketly</h3><p class="card__sub">Money app concept · Mobile</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>
         <article class="card reveal" data-kind="pro">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/share-catalogue.html" aria-label="Share Catalogue case study">
             <span class="card__tag card__tag--pro">Professional</span>
-            <div class="card__media" style="background:#F4EEE6"><img src="assets/img/cover-share-catalogue.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#F4EEE6"><img src="assets/img/cov-share-catalogue.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">Share Catalogue</h3><p class="card__sub">Shareable catalogue · Web & mobile</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>
         <article class="card reveal" data-kind="pro">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/banner-configuration.html" aria-label="Banner Configuration case study">
             <span class="card__tag card__tag--pro">Professional</span>
-            <div class="card__media" style="background:#EEF1F7"><img src="assets/img/cover-banner-configuration.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#EEF1F7"><img src="assets/img/cov-banner-configuration.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">Banner Configuration</h3><p class="card__sub">Banner publishing · ERP → app</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>
         <article class="card reveal card--phone" data-kind="personal">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/gamyam.html" aria-label="TSRTC Gamyam case study">
             <span class="card__tag card__tag--per">Personal</span>
-            <div class="card__media" style="background:#E7EEFC"><img src="assets/img/cover-gamyam.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#E7EEFC"><img src="assets/img/cov-gamyam.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">TSRTC Gamyam</h3><p class="card__sub">Bus app redesign · Mobile</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>
         <article class="card reveal" data-kind="personal">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/kfc.html" aria-label="KFC Redesign case study">
             <span class="card__tag card__tag--per">Personal</span>
-            <div class="card__media" style="background:#FBE9E7"><img src="assets/img/cover-kfc.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#FBE9E7"><img src="assets/img/cov-kfc.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">KFC Redesign</h3><p class="card__sub">Website redesign concept</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>
         <article class="card reveal card--wide" data-kind="personal">
           <a href="https://pranay-portfolio-five-alpha.vercel.app/freshfarm.html" aria-label="Fresh Farm case study">
             <span class="card__tag card__tag--per">Personal</span>
-            <div class="card__media" style="background:#EBF5E6"><img src="assets/img/cover-freshfarm.webp" alt="" loading="lazy" decoding="async"></div>
+            <div class="card__media" style="background:#EBF5E6"><img src="assets/img/cov-freshfarm.webp" alt="" loading="lazy" decoding="async"></div>
             <div class="card__body"><div><h3 class="card__title">Fresh Farm</h3><p class="card__sub">Organic store website</p></div><span class="card__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div>
           </a>
         </article>

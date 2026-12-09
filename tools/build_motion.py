@@ -35,13 +35,13 @@ WAYS = [
 
 # key, title, subtitle, kind, background, phone, wide, cover
 WORK = [
-    ('digital-savings', 'Digital Savings', 'Redeem flow · ERP + mobile app', 'pro', '#E8EAFF', False, True, 'cover-digital-savings'),
-    ('pocketly', 'Pocketly', 'Money app concept · Mobile', 'personal', '#E6F7EC', True, False, 'cover-pocketly'),
-    ('share-catalogue', 'Share Catalogue', 'Shareable catalogue · Web & mobile', 'pro', '#F4EEE6', False, False, 'cover-share-catalogue'),
-    ('banner-configuration', 'Banner Configuration', 'Banner publishing · ERP → app', 'pro', '#EEF1F7', False, False, 'cover-banner-configuration'),
-    ('gamyam', 'TSRTC Gamyam', 'Bus app redesign · Mobile', 'personal', '#E7EEFC', True, False, 'cover-gamyam'),
-    ('kfc', 'KFC Redesign', 'Website redesign concept', 'personal', '#FBE9E7', False, False, 'cover-kfc'),
-    ('freshfarm', 'Fresh Farm', 'Organic store website', 'personal', '#EBF5E6', False, True, 'cover-freshfarm'),
+    ('digital-savings', 'Digital Savings', 'Redeem flow · ERP + mobile app', 'pro', '#E8EAFF', False, True, 'cov-digital-savings'),
+    ('pocketly', 'Pocketly', 'Money app concept · Mobile', 'personal', '#E6F7EC', True, False, 'cov-pocketly'),
+    ('share-catalogue', 'Share Catalogue', 'Shareable catalogue · Web & mobile', 'pro', '#F4EEE6', False, False, 'cov-share-catalogue'),
+    ('banner-configuration', 'Banner Configuration', 'Banner publishing · ERP → app', 'pro', '#EEF1F7', False, False, 'cov-banner-configuration'),
+    ('gamyam', 'TSRTC Gamyam', 'Bus app redesign · Mobile', 'personal', '#E7EEFC', True, False, 'cov-gamyam'),
+    ('kfc', 'KFC Redesign', 'Website redesign concept', 'personal', '#FBE9E7', False, False, 'cov-kfc'),
+    ('freshfarm', 'Fresh Farm', 'Organic store website', 'personal', '#EBF5E6', False, True, 'cov-freshfarm'),
 ]
 
 
@@ -105,8 +105,25 @@ def build():
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
+  <script>(function(){{var r=document.documentElement,c=null;try{{c=localStorage.getItem('pp2-calm')}}catch(e){{}}if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('has-loader')}})();</script>
 </head>
 <body>
+  <!-- Greeting loader: plays first, then the curtain lifts onto the site -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__blobs"><i></i><i></i><i></i></div>
+    <span class="loader__corner loader__corner--tl">Pranay Chowdary</span>
+    <span class="loader__corner loader__corner--tr">Product Designer</span>
+    <span class="loader__corner loader__corner--bl">Designing with AI</span>
+    <span class="loader__corner loader__corner--br"><b data-count>000</b></span>
+    <p class="loader__greet"><i class="loader__dot"></i><span data-greet>Hello</span></p>
+    <div class="loader__welcome"><span>Welcome.</span></div>
+    <button class="loader__skip" type="button" tabindex="-1">Skip intro &rarr;</button>
+    <svg class="loader__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 0 Q50 20 100 0 Z"/></svg>
+  </div>
+  <!-- Page-change curtain for project links -->
+  <div class="curtain" aria-hidden="true"><svg class="curtain__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 Q50 -10 100 10 Z"/></svg><span class="curtain__title"></span></div>
+  <!-- Cursor label over project cards -->
+  <div class="cursor-view" aria-hidden="true"><span>View case</span></div>
   <a class="sr-only" href="#about">Skip to content</a>
 
   <!-- Sticky glass top bar with scroll progress -->

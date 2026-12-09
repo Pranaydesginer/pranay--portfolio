@@ -20,6 +20,11 @@
   function startLenis() { if (!lenis && !calm() && window.Lenis) lenis = new window.Lenis({ autoRaf: true, lerp: 0.085 }); }
   function stopLenis() { if (lenis) { lenis.destroy(); lenis = null; } }
   startLenis();
+  // Hold smooth scroll while the greeting loader plays
+  if (lenis && root.classList.contains('has-loader') && !root.classList.contains('is-ready')) {
+    lenis.stop();
+    document.addEventListener('pp:ready', function () { if (lenis) lenis.start(); }, { once: true });
+  }
   function scrollToEl(el, opts) {
     if (lenis) lenis.scrollTo(el, Object.assign({ offset: -84 }, opts || {}));
     else { var y = (typeof el === 'number') ? el : el.getBoundingClientRect().top + window.scrollY - 84; window.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' }); }
@@ -201,9 +206,15 @@
 
   /* ---------- Intro card: lines light up one by one ---------- */
   var lines = document.querySelectorAll('.intro-card .line');
-  lines.forEach(function (l, i) {
-    if (calm()) l.classList.add('is-lit');
-    else setTimeout(function () { l.classList.add('is-lit'); }, 500 + i * 650);
+  function whenReady(fn) {
+    if (!root.classList.contains('has-loader') || root.classList.contains('is-ready')) fn();
+    else document.addEventListener('pp:ready', fn, { once: true });
+  }
+  whenReady(function () {
+    lines.forEach(function (l, i) {
+      if (calm()) l.classList.add('is-lit');
+      else setTimeout(function () { l.classList.add('is-lit'); }, 900 + i * 650);
+    });
   });
 
   /* ---------- Chat ---------- */
@@ -284,7 +295,7 @@
     if (item[0] === 'them') typingThen(function () { bubble('them', item[1]); next(); }, i === 3 ? 1200 : 900);
     else { bubble('me', item[1]); next(); }
   }
-  setTimeout(function () { play(0); }, calm() ? 0 : 700);
+  whenReady(function () { setTimeout(function () { play(0); }, calm() ? 0 : 1100); });
 
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -317,4 +328,139 @@
     var hio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hist.classList.add('is-in'); hio.disconnect(); } }); }, { threshold: 0.25 });
     hio.observe(hist);
   } else if (hist) hist.classList.add('is-in');
+})();
+
+/* =====================================================================
+   v4 — greeting loader, curtain to case studies, cursor label,
+   magnetic buttons, heading word reveals, scroll-velocity skew
+   ===================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function calm() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('calm'); }
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- Greeting loader (same greetings as the classic site) ---------- */
+  var L = document.getElementById('loader');
+  function ready() {
+    if (root.classList.contains('is-ready')) return;
+    root.classList.add('is-ready');
+    document.dispatchEvent(new Event('pp:ready'));
+  }
+  if (!L || !root.classList.contains('has-loader')) { ready(); }
+  else {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    var greet = L.querySelector('[data-greet]');
+    var count = L.querySelector('[data-count]');
+    var words = ['Hello', 'नमस्ते', 'నమస్కారం', 'Hola', 'Bonjour', 'Ciao'];
+    var timers = [], leaving = false, t0 = performance.now(), TOTAL = 3000;
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function tick(t) {
+      var p = Math.min(1, (t - t0) / TOTAL); p = 1 - Math.pow(1 - p, 3);
+      if (count) count.textContent = ('00' + Math.round(p * 100)).slice(-3);
+      if (p < 1 && !leaving) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    later(function () { L.classList.add('is-on'); }, 60);
+    words.forEach(function (w, i) {
+      if (!i) return;
+      later(function () {
+        greet.classList.add('is-swap');
+        later(function () { greet.textContent = w; greet.classList.remove('is-swap'); }, 170);
+      }, 300 + i * 420);
+    });
+    later(function () { L.classList.add('is-welcome'); }, 3150);
+    later(exit, 3950);
+    function exit() {
+      if (leaving) return;
+      leaving = true; timers.forEach(clearTimeout);
+      document.removeEventListener('keydown', keys);
+      L.classList.add('is-leaving');
+      setTimeout(ready, 250);
+      setTimeout(function () { L.style.display = 'none'; }, 1100);
+    }
+    function keys(e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); exit(); } }
+    document.addEventListener('keydown', keys);
+    L.querySelector('.loader__skip').addEventListener('click', exit);
+  }
+
+  /* ---------- Curtain into case studies ---------- */
+  var curtain = document.querySelector('.curtain');
+  var curtainTitle = curtain && curtain.querySelector('.curtain__title');
+  document.querySelectorAll('.work .card a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (calm() || !curtain || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || a.target === '_blank') return;
+      e.preventDefault();
+      var t = a.querySelector('.card__title');
+      curtainTitle.textContent = t ? t.textContent : '';
+      curtain.classList.add('is-in');
+      setTimeout(function () { window.location.href = a.href; }, 850);
+    });
+  });
+  window.addEventListener('pageshow', function () { if (curtain) curtain.classList.remove('is-in'); });
+
+  /* ---------- "View case" cursor over project cards ---------- */
+  var cur = document.querySelector('.cursor-view');
+  if (cur && fine) {
+    document.querySelectorAll('.work .card').forEach(function (c) {
+      c.addEventListener('pointerenter', function () { if (!calm()) cur.classList.add('is-on'); });
+      c.addEventListener('pointerleave', function () { cur.classList.remove('is-on'); });
+    });
+    window.addEventListener('pointermove', function (e) {
+      cur.style.setProperty('--x', e.clientX + 'px'); cur.style.setProperty('--y', e.clientY + 'px');
+    }, { passive: true });
+  }
+
+  /* ---------- Magnetic buttons ---------- */
+  if (fine) {
+    document.querySelectorAll('.btn, .dock > a, .dock > button, .panel-btn, .topbar__socials a').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        if (calm()) return;
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) * 0.3, dy = (e.clientY - r.top - r.height / 2) * 0.35;
+        el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Section headings: words rise in ---------- */
+  var heads = document.querySelectorAll('#about-title, #work-title, #band-title, #contact-title');
+  heads.forEach(function (el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w';
+            var s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+            w.appendChild(s); frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) { walk(n); }
+      });
+    })(el);
+    el.classList.add('split');
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.3 });
+    heads.forEach(function (h) { io.observe(h); });
+  } else heads.forEach(function (h) { h.classList.add('is-in'); });
+
+  /* ---------- Scroll-velocity skew on the marquees ---------- */
+  var lastY = window.scrollY, skew = 0;
+  (function loop() {
+    var y = window.scrollY, v = y - lastY; lastY = y;
+    var target = calm() ? 0 : Math.max(-10, Math.min(10, -v * 0.25));
+    skew += (target - skew) * 0.12;
+    if (Math.abs(skew) < 0.01) skew = 0;
+    root.style.setProperty('--skew', skew.toFixed(2) + 'deg');
+    requestAnimationFrame(loop);
+  })();
 })();
