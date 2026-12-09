@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pranay · Product Designer</title>
   <meta name="description" content="Pranay Chowdary Puthumbaka, Product Designer for B2B SaaS, enterprise ERP and mobile apps.">
+  <meta name="theme-color" content="#4C54DE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pranay · Product Designer">
+  <meta property="og:description" content="Product Designer for B2B SaaS, enterprise ERP and mobile apps. I make complex things simple.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234C54DE'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23E4F98C'%3EP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
-  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}r.classList.add('js','has-loader');r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')})();</script>
+  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}r.classList.add('js','has-loader');try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='back_forward'&&sessionStorage.getItem('pp2-ret')!==null)r.classList.add('returning')}catch(e){}r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')})();</script>
 </head>
 <body>
   <!-- Welcome screen + intro transition: copied from the classic site (same markup, colours, timing) -->
@@ -73,7 +78,7 @@
       <div class="hero2__grid">
         <aside class="chat glass" aria-label="Chat with Pranay">
           <div class="chat__head"><img src="assets/img/portrait.webp" alt=""><div><b>Pranay</b><small>online · usually replies fast</small></div></div>
-          <div class="chat__log" aria-live="polite"></div>
+          <div class="chat__log" aria-live="polite" data-lenis-prevent></div>
           <div class="chat__chips"></div>
           <form class="chat__input" data-email="pranaydesigner03@gmail.com">
             <input type="text" name="msg" placeholder="Say hi, it opens as an email" aria-label="Your message">

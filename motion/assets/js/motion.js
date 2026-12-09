@@ -37,6 +37,8 @@
   }
   window.ppFlowTop = flowTop;
   window.ppScrollTo = function (el) { scrollToEl(el); };
+  // Jump without animation (deep links, coming back from a case study)
+  window.ppJump = function (y) { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); window.scrollTo(0, y); };
   function scrollToEl(el, opts) {
     var ft = (typeof el === 'number') ? null : flowTop(el);
     if (ft !== null && root.classList.contains('stack')) { el = ft; opts = Object.assign({ offset: 0 }, opts || {}); }
@@ -75,7 +77,7 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var y = window.scrollY;
     if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
-    if (dock && hero) dock.classList.toggle('is-on', y > hero.offsetHeight * 0.55);
+    if (dock && hero) { var on = y > hero.offsetHeight * 0.55; dock.classList.toggle('is-on', on); root.classList.toggle('dock-on', on); }
     if (story && polA && !calm()) {
       var r = story.getBoundingClientRect(), p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
       p = Math.max(0, Math.min(1, p)) - 0.5;
@@ -285,6 +287,7 @@
       b.addEventListener('click', function () { ask(q); });
       chips.appendChild(b);
     });
+    scrollLog();
   }
   function ask(q) {
     chips.innerHTML = '';
@@ -344,11 +347,24 @@
     document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
     if (window.self !== window.top) { try { document.documentElement.scrollIntoView({ block: 'start' }); } catch (e) {} }
   }
+  // Coming back from a case study: skip the welcome and return to the same spot
+  var retY = null;
+  try { retY = sessionStorage.getItem('pp2-ret'); sessionStorage.removeItem('pp2-ret'); } catch (e) {}
+  var returning = root.classList.contains('returning') && retY !== null;
+  function landing() {
+    if (returning) return parseFloat(retY) || 0;
+    var id = location.hash.slice(1), el = id && document.getElementById(id);
+    if (el && el.closest('main') && window.ppFlowTop) return window.ppFlowTop(el) || 0;
+    return 0;
+  }
   function ready() {
     if (root.classList.contains('is-ready')) return;
     toTop();
     root.classList.add('is-ready');
     document.dispatchEvent(new Event('pp:ready'));
+    var y = landing();
+    // wait for the paper-stack layout (runway margins) before jumping
+    if (y) requestAnimationFrame(function () { requestAnimationFrame(function () { y = landing(); if (window.ppJump) window.ppJump(y); else window.scrollTo(0, y); }); });
   }
   var revealPage = ready;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -392,7 +408,8 @@
   if (skipBtn) skipBtn.addEventListener('click', endIntro);
 
   var welcome = document.getElementById('welcome');
-  if (!welcome) { revealPage(); }
+  if (returning && welcome) { welcome.style.display = 'none'; if (intro) intro.setAttribute('aria-hidden', 'true'); }
+  if (!welcome || returning) { revealPage(); }
   else {
     var textEl = document.getElementById('welcomeText');
     var word = 'Welcome', done = false;
@@ -434,10 +451,11 @@
       var t = a.querySelector('.card__title');
       curtainTitle.textContent = t ? t.textContent : '';
       curtain.classList.add('is-in');
+      try { sessionStorage.setItem('pp2-ret', String(Math.round(window.scrollY))); } catch (err) {}
       setTimeout(function () { window.location.href = a.href; }, 850);
     });
   });
-  window.addEventListener('pageshow', function () { if (curtain) curtain.classList.remove('is-in'); });
+  window.addEventListener('pageshow', function () { if (curtain) curtain.classList.remove('is-in'); try { sessionStorage.removeItem('pp2-ret'); } catch (e) {} });
 
   /* ---------- "View case" cursor over project cards ---------- */
   var cur = document.querySelector('.cursor-view');
