@@ -17,7 +17,7 @@
 
   /* ---------- Smooth scroll ---------- */
   var lenis = null;
-  function startLenis() { if (!lenis && !calm() && window.Lenis) lenis = new window.Lenis({ autoRaf: true, lerp: 0.07 }); }
+  function startLenis() { if (!lenis && !calm() && window.Lenis) lenis = new window.Lenis({ autoRaf: true, lerp: 0.05, wheelMultiplier: 0.65, touchMultiplier: 0.8 }); }
   function stopLenis() { if (lenis) { lenis.destroy(); lenis = null; } }
   startLenis();
   // Hold smooth scroll while the greeting loader plays
@@ -543,8 +543,8 @@
   }
   applyClip();
   // Extra scroll runway before each sheet: it rises at a reduced speed, so the
-  // paper slide is slow enough to feel (about 1.7x the scroll per sheet)
-  var RUN = 0.7;
+  // paper slide is slow enough to feel (about 2.1x the scroll per sheet)
+  var RUN = 1.1;
   function runway() { return root.classList.contains('stack') && !calm() ? Math.round(window.innerHeight * RUN) : 0; }
   function layout() {
     var vh = window.innerHeight, X = runway();
