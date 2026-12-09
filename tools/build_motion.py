@@ -69,7 +69,7 @@ def build():
     cards = ''
     for key, title, sub, kind, bg, phone, wide, cover in WORK:
         tag = '<span class="card__tag card__tag--pro">Professional</span>' if kind == 'pro' else '<span class="card__tag card__tag--per">Personal</span>'
-        cls = 'card reveal' + (' card--phone' if phone else '') + (' card--wide' if wide else '')
+        cls = 'card reveal' + (' card--phone' if phone else '') + (' card--wide' if wide else '') + ('' if kind == 'pro' else ' is-hidden')
         cards += f'''
         <article class="{cls}" data-kind="{kind}">
           <a href="{key}.html" aria-label="{title} case study">
@@ -208,12 +208,12 @@ def build():
         <div><p class="label reveal">Selected projects · 07</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2><p class="work__hint reveal">Real products from Cixcent, plus concepts I made for fun. Tap any card for the full case study.</p></div>
         <div class="tabs glass" role="tablist" aria-label="Filter projects">
           <span class="tabs__pill" aria-hidden="true"></span>
-          <button type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-          <button type="button" role="tab" aria-selected="false" data-filter="pro">Professional</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="all">All</button>
+          <button type="button" role="tab" aria-selected="true" data-filter="pro">Professional</button>
           <button type="button" role="tab" aria-selected="false" data-filter="personal">Personal</button>
         </div>
       </div>
-      <div class="grid" style="grid-auto-flow: dense">{cards}
+      <div class="grid" data-f="pro" style="grid-auto-flow: dense">{cards}
       </div>
     </section>
 

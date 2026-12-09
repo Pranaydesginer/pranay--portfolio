@@ -131,6 +131,7 @@
         var f = btn.getAttribute('data-filter');
         tabBtns.forEach(function (b) { b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
         movePill(btn);
+        var grid = document.querySelector('.work .grid'); if (grid) grid.setAttribute('data-f', f);
         document.querySelectorAll('.card').forEach(function (c) {
           c.classList.toggle('is-hidden', f !== 'all' && c.getAttribute('data-kind') !== f);
         });

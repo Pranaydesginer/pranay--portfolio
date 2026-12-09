@@ -949,3 +949,10 @@ body { overflow-x: clip; }
 .lite .grain { display: none; }
 .lite .ways .h-lg.glass { background: rgba(255, 255, 255, .16) !important; }
 .lite .chat__log, .lite .chat__chips, .lite .chat__input { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* v10 — Professional tab is the default; on wide screens its 3 cards share one row */
+@media (min-width: 1001px) {
+  .grid[data-f="pro"] .card--wide { grid-column: auto; }
+  .grid[data-f="pro"] .card--wide .card__media { aspect-ratio: 4 / 3.2; }
+  .grid[data-f="pro"] .card--wide .card__media img { object-position: left top; }
+}
