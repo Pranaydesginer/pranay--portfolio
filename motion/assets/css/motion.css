@@ -529,10 +529,10 @@ body { overflow-x: clip; }
 
 /* ---------- Paper stack: each section pins, the next slides over it ---------- */
 .stack main > section { position: sticky; top: var(--stick, 0px); transform-origin: 50% 100%; }
-.stack main > section.is-covering { transform: scale(calc(1 - var(--cover, 0) * .06)); }
+
 .stack main > section { will-change: transform; }
 .sheet-shade { will-change: opacity; }
-.sheet-shade { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #0B0C1E; opacity: calc(var(--cover, 0) * .55); }
+.sheet-shade { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: #0B0C1E; opacity: 0; }
 .paper-edge { position: absolute; left: 0; right: 0; top: 0; height: 26px; z-index: 41; pointer-events: none; background: rgba(255, 255, 255, .75); }
 :root.calm main > section { position: relative !important; transform: none !important; clip-path: none !important; }
 :root.calm .sheet-shade, :root.calm .paper-edge { display: none; }
@@ -925,3 +925,27 @@ body { overflow-x: clip; }
 /* Replay intro (design panel) */
 .panel .replay { width: 100%; margin-top: 12px; padding: 11px 14px; border-radius: 12px; border: 1px dashed rgba(21, 22, 43, .25); background: transparent; font: 600 14px var(--body); color: var(--ink); cursor: pointer; text-align: left; }
 .panel .replay:hover { background: rgba(76, 84, 222, .08); border-color: var(--blue); }
+
+/* Welcome continues on its own: the Enter pill fills up like a short countdown */
+.welcome .enter-btn { position: relative; overflow: hidden; isolation: isolate; }
+.welcome .enter-btn::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 7px; height: 2.5px; border-radius: 3px; background: var(--lime); transform-origin: left; transform: scaleX(0); }
+.welcome.is-auto .enter-btn::after { animation: auto-fill var(--auto, 2300ms) linear forwards; }
+@keyframes auto-fill { to { transform: scaleX(1); } }
+
+/* =====================================================================
+   v9 — performance
+   ===================================================================== */
+/* Sheets that are fully covered, or not on screen yet, stop their looping animations */
+.stack main > section.is-asleep *, .stack main > section.is-asleep *::before, .stack main > section.is-asleep *::after { animation-play-state: paused !important; }
+
+/* Lite mode (low-power phones, Data Saver, or ?lite): same design, fewer moving layers.
+   Glass blur becomes solid frosted colour, background blobs hold still. */
+.lite .glass, .lite .btn--glass, .lite .topbar, .lite .dock, .lite .panel-btn, .lite .intro-card, .lite .chat, .lite .cchip--link, .lite .contact__copy {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.lite .glass, .lite .topbar, .lite .dock, .lite .panel-btn { background: rgba(255, 255, 255, .94); }
+.lite .panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: #FAFAFF; }
+.lite .aurora i, .lite .liquid i, .lite .clouds i, .lite .bloom::before, .lite .bloom::after { animation: none !important; }
+.lite .grain { display: none; }
+.lite .ways .h-lg.glass { background: rgba(255, 255, 255, .16) !important; }
+.lite .chat__log, .lite .chat__chips, .lite .chat__input { -webkit-backdrop-filter: none; backdrop-filter: none; }

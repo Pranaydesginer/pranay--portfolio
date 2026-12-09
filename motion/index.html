@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/lenis.css">
   <link rel="stylesheet" href="assets/css/motion.css">
-  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}r.classList.add('js','has-loader');try{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward'&&sessionStorage.getItem('pp2-ret')!==null)||localStorage.getItem('pp2-seen')==='1')r.classList.add('returning')}catch(e){}r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')})();</script>
+  <script>(function(){var r=document.documentElement,c=null;try{c=localStorage.getItem('pp2-calm')}catch(e){}r.classList.add('js','has-loader');try{var nv=navigator,cn=nv.connection||{};if(/[?&]lite/.test(location.search)||cn.saveData||(nv.deviceMemory&&nv.deviceMemory<=3)||((nv.hardwareConcurrency||8)<=4&&matchMedia('(pointer: coarse)').matches))r.classList.add('lite')}catch(e){}try{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='back_forward'&&sessionStorage.getItem('pp2-ret')!==null)||localStorage.getItem('pp2-seen')==='1')r.classList.add('returning')}catch(e){}r.setAttribute('data-cl-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(c!=='1'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('stack')})();</script>
 </head>
 <body>
   <!-- Welcome screen + intro transition: copied from the classic site (same markup, colours, timing) -->
@@ -32,7 +32,7 @@
         Enter
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg>
       </button>
-      <p class="welcome__hint">Enter or click to continue</p>
+      <p class="welcome__hint">Starting on its own · or press Enter</p>
     </div>
     <button class="welcome__skip" id="welcomeSkip" type="button">Skip intro <span aria-hidden="true">&rarr;</span></button>
   </div>

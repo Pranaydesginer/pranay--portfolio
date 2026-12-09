@@ -441,6 +441,18 @@
     document.addEventListener('keydown', function (e) { if (!done && e.key === 'Escape') skipAll(e); });
     document.addEventListener('keydown', welcomeKeys);
     welcome.addEventListener('click', continueOn);
+    // Continue on its own: no click needed (Enter / click still go faster)
+    var AUTO = reducedMotion ? 900 : 2300;
+    var autoGo = function () {
+      if (done) return;
+      welcome.style.setProperty('--auto', AUTO + 'ms');
+      welcome.classList.add('is-auto');
+      setTimeout(continueOn, AUTO);
+    };
+    if (document.hidden) document.addEventListener('visibilitychange', function once() {
+      if (!document.hidden) { document.removeEventListener('visibilitychange', once); autoGo(); }
+    });
+    else autoGo();
   }
 
   /* ---------- Replay intro (design panel) ---------- */
@@ -520,13 +532,16 @@
   } else heads.forEach(function (h) { h.classList.add('is-in'); });
 
   /* ---------- Scroll-velocity skew on the marquees ---------- */
-  var lastY = window.scrollY, skew = 0;
+  // Written only on the marquee rows (not the whole page), and only when it changes
+  var skewEls = Array.prototype.slice.call(document.querySelectorAll('.marquee, .worked__track'));
+  var lastY = window.scrollY, skew = 0, lastSkew = '';
   (function loop() {
     var y = window.scrollY, v = y - lastY; lastY = y;
-    var target = calm() ? 0 : Math.max(-10, Math.min(10, -v * 0.25));
+    var target = (calm() || root.classList.contains('lite')) ? 0 : Math.max(-10, Math.min(10, -v * 0.25));
     skew += (target - skew) * 0.12;
-    if (Math.abs(skew) < 0.01) skew = 0;
-    root.style.setProperty('--skew', skew.toFixed(2) + 'deg');
+    if (Math.abs(skew) < 0.05) skew = 0;
+    var sv = skew.toFixed(1) + 'deg';
+    if (sv !== lastSkew) { lastSkew = sv; skewEls.forEach(function (el) { el.style.setProperty('--skew', sv); }); }
     requestAnimationFrame(loop);
   })();
 })();
@@ -595,13 +610,12 @@
     var X = runway(), sy = window.scrollY;
     for (var j = 1; j < secs.length; j++) {
       var sec = secs[j];
-      if (!X) { if (sec._tf) { sec._tf = ''; sec.style.transform = ''; } continue; }
+      if (!X) { sec._off = 0; continue; }
       var T = tops[j];
       var q = Math.max(0, Math.min(1, (sy - (T - X - vh)) / (vh + X)));
       var off = vh * (1 - q) - (T - sy);
       if (sy >= T) off = 0; else if (q <= 0) off = -X;
-      var tf = off ? 'translateY(' + off.toFixed(1) + 'px)' : '';
-      if (sec._tf !== tf) { sec._tf = tf; sec.style.transform = tf; }
+      sec._off = off;
     }
     for (var i = 0; i < secs.length; i++) {
       var s = secs[i], next = secs[i + 1], cover = 0;
@@ -610,7 +624,18 @@
         cover = Math.max(0, Math.min(1, 1 - t / vh));
       }
       var cv = cover.toFixed(3);
-      if (s._cv !== cv) { s._cv = cv; s.style.setProperty('--cover', cv); s.classList.toggle('is-covering', cover > 0.001); }
+      var off2 = s._off || 0;
+      var tf = (off2 ? 'translateY(' + off2.toFixed(1) + 'px)' : '') + (cover > 0.001 ? ' scale(' + (1 - cover * 0.06).toFixed(4) + ')' : '');
+      if (s._tf !== tf) { s._tf = tf; s.style.transform = tf; }
+      if (s._cv !== cv) {
+        s._cv = cv;
+        var sh = s._shade || (s._shade = s.querySelector(':scope > .sheet-shade'));
+        if (sh) sh.style.opacity = (cover * 0.55).toFixed(3);
+        // fully covered or far below: pause its looping background animations
+        s.classList.toggle('is-covering', cover > 0.001);
+      }
+      var asleep = stacking && (cover >= 0.999 || (tops[i] - sy) > X + vh + 60);
+      if (s._sl !== asleep) { s._sl = asleep; s.classList.toggle('is-asleep', asleep); }
     }
     // active nav: the last section whose natural top has passed the middle of the screen
     if (root.classList.contains('stack') && window.ppFlowTop) {
