@@ -309,25 +309,6 @@
     });
   }
 
-  /* ---------- History: the line draws itself as you scroll ---------- */
-  var hist = document.querySelector('.history');
-  var path = hist && hist.querySelector('.history__svg path');
-  if (path) {
-    path.style.strokeDasharray = '1'; path.style.strokeDashoffset = calm() ? '0' : '1';
-    (function draw() {
-      if (!calm()) {
-        var r = hist.getBoundingClientRect(), vh = window.innerHeight;
-        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.9)));
-        path.style.strokeDashoffset = String(1 - p);
-      } else path.style.strokeDashoffset = '0';
-      requestAnimationFrame(draw);
-    })();
-  }
-  /* reveal for the history block */
-  if (hist && 'IntersectionObserver' in window) {
-    var hio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hist.classList.add('is-in'); hio.disconnect(); } }); }, { threshold: 0.25 });
-    hio.observe(hist);
-  } else if (hist) hist.classList.add('is-in');
 })();
 
 /* =====================================================================
@@ -426,7 +407,7 @@
   }
 
   /* ---------- Section headings: words rise in ---------- */
-  var heads = document.querySelectorAll('#about-title, #work-title, #band-title, #contact-title');
+  var heads = document.querySelectorAll('#work-title, #band-title, #contact-title');
   heads.forEach(function (el) {
     var i = 0;
     (function walk(node) {

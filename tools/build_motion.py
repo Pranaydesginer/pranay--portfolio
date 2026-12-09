@@ -51,11 +51,6 @@ def aurora():
 
 
 WORKED = ['ERP24K', 'My Jeweller 24K', 'Store 24K', 'Loans 24K', 'Digital Savings', 'Share Catalogue', 'Banner Configuration']
-# photo tiles above the timeline: left %, top px, rotation, delay
-TILES = [(4, 40, '-8deg', 0), (13, 110, '6deg', 1), (22, 20, '-4deg', 2), (31, 120, '7deg', 3), (40, 50, '-6deg', 4), (49, 130, '4deg', 5)]
-# timeline points: x % along the line, y px from the top of the 430px box, label, sub, year, delay
-POINTS = [(6, 350, 'B.Tech, ECE', 'Bharat Institute', '2021', 0), (40, 350, 'Graduated', 'B.Tech complete', '2025', 1),
-          (60, 350, 'UI/UX Design Intern', 'Beetsl Soft Solutions', 'Aug 2025', 2), (88, 200, 'Product Designer', 'Cixcent Technologies', 'Feb 2026', 3)]
 
 
 def liquid():
@@ -85,12 +80,6 @@ def build():
         </article>'''
 
     worked = ''.join(f'<span>{w}</span>' for w in WORKED)
-    tiles = ''.join(f'<span class="ptile" style="left:{x}%;top:{y}px;--r:{r};--d:{d}"><img src="assets/img/place-{d+1}.webp" alt="" loading="lazy"></span>' for x, y, r, d in TILES)
-    points = ''
-    for x, y, label, sub, year, d in POINTS:
-        points += f'<span class="tdot" style="left:{x}%;top:{y}px;--d:{d}"></span>'
-        points += f'<span class="tlabel" style="left:{x}%;top:{y - 58}px;--d:{d}">{label}<small>{sub}</small></span>'
-        points += f'<span class="tyear" style="left:{x}%">{year}</span>' if y > 300 else f'<span class="tyear" style="left:{x}%;bottom:auto;top:{y + 16}px">{year}</span>'
     places = ''.join(f'<figure><img src="assets/img/place-{i}.webp" alt="" loading="lazy" decoding="async"></figure>' for i in range(1, 7))
 
     html = f'''<!DOCTYPE html>
@@ -124,7 +113,7 @@ def build():
   <div class="curtain" aria-hidden="true"><svg class="curtain__curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10 Q50 -10 100 10 Z"/></svg><span class="curtain__title"></span></div>
   <!-- Cursor label over project cards -->
   <div class="cursor-view" aria-hidden="true"><span>View case</span></div>
-  <a class="sr-only" href="#about">Skip to content</a>
+  <a class="sr-only" href="#process">Skip to content</a>
 
   <!-- Sticky glass top bar with scroll progress -->
   <header class="topbar glass">
@@ -135,7 +124,7 @@ def build():
     </div>
     <a class="topbar__me" href="#top"><img src="assets/img/portrait.webp" alt=""><span>I'm Pranay Chowdary</span></a>
     <nav class="topbar__nav" aria-label="Sections">
-      <a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      <a href="#top">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a>
     </nav>
     <div class="topbar__progress" aria-hidden="true"><span></span></div>
   </header>
@@ -169,23 +158,6 @@ def build():
           </div>
           <span class="ball" aria-hidden="true"></span>
         </div>
-      </div>
-    </section>
-
-    <!-- History timeline -->
-    <section class="history" id="about" aria-labelledby="about-title">
-      <p class="label reveal">About</p>
-      <h2 class="history__title reveal" id="about-title" style="margin-top:10px"><span>a quick history</span> of how I got here.</h2>
-      <div class="history__wrap">
-        <div class="history__inner">
-          {tiles}
-          <svg class="history__svg" viewBox="0 0 1200 230" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190 H760 C 900 190, 920 40, 1060 40 S 1140 40, 1200 40" pathLength="1"/></svg>
-          {points}
-        </div>
-      </div>
-      <div class="history__stats reveal">
-        <div class="stat glass-card"><b>15+</b><span>ERP modules designed</span></div>
-        <div class="stat glass-card"><b>200+</b><span>Loans 24K screens</span></div>
       </div>
     </section>
 
