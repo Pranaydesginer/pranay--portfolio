@@ -375,7 +375,7 @@
 
   var intro = document.getElementById('intro');
   var greetEl = document.getElementById('introGreet');
-  var greetings = ['Hello', '\u0928\u092e\u0938\u094d\u0924\u0947', '\u0c28\u0c2e\u0c38\u0c4d\u0c15\u0c3e\u0c30\u0c02', 'Hola', 'Bonjour', 'Ciao'];
+  var greetings = ['Hello', '\u0928\u092e\u0938\u094d\u0924\u0947', '\u0c28\u0c2e\u0c38\u0c4d\u0c15\u0c3e\u0c30\u0c02'];
   var timers = [];
   var introRunning = false;
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
@@ -401,7 +401,7 @@
         if (i === 0) { greetEl.textContent = word; return; }
         greetEl.classList.add('is-swapping');
         later(function () { greetEl.textContent = word; greetEl.classList.remove('is-swapping'); }, 170);
-      }, 600 + i * 300);
+      }, 600 + i * 550);
     });
     later(function () { intro.classList.add('block-in'); }, 2500);
     later(function () { intro.classList.add('block-out'); greetEl.textContent = ''; }, 3200);

@@ -196,7 +196,7 @@ def build():
     <!-- How I work: halftone stamps on liquid blue -->
     <section class="ways" id="process" aria-labelledby="ways-title">
       {liquid()}
-      <div class="ways__head"><p class="label">In 5 ways</p><h2 class="h-lg glass" id="ways-title" style="color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border-color:rgba(255,255,255,.4)">How I work</h2></div>
+      <div class="ways__head"><h2 class="h-lg glass" id="ways-title" style="color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border-color:rgba(255,255,255,.4)">How I work</h2></div>
       <p class="swipe-hint" aria-hidden="true">swipe for all 5 <svg viewBox="0 0 40 14" width="34" height="12"><path d="M2 8c10-5 22-6 34-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M30 2l6 5-7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       <div class="stamps">{stamps}
       </div>
@@ -205,7 +205,7 @@ def build():
     <!-- Work: tabs + grid -->
     <section class="work bloom" id="work" aria-labelledby="work-title">
       <div class="work__top">
-        <div><p class="label reveal">Selected projects · 07</p><h2 class="h-lg reveal" id="work-title" style="margin-top:10px">All work, <span class="hl">some play.</span></h2><p class="work__hint reveal">Real products from Cixcent, plus concepts I made for fun. Tap any card for the full case study.</p></div>
+        <div><h2 class="h-lg reveal" id="work-title">Things I've <span class="hl">designed</span></h2><p class="work__hint reveal">Real products from Cixcent, plus concepts I made for fun. Tap any card for the full case study.</p></div>
         <div class="tabs glass" role="tablist" aria-label="Filter projects">
           <span class="tabs__pill" aria-hidden="true"></span>
           <button type="button" role="tab" aria-selected="false" data-filter="all">All</button>
@@ -219,15 +219,15 @@ def build():
 
     <!-- Auto-scrolling photo band -->
     <section class="band" aria-labelledby="band-title">
-      <div class="band__head"><div><p class="label">Off the clock</p><h2 class="h-md" id="band-title" style="margin-top:8px">Cricket on weekends, travel when I can.</h2></div></div>
+      <div class="band__head"><div><p class="label label--hand">off the clock</p><h2 class="h-md" id="band-title" style="margin-top:4px">Cricket on weekends, travel when I can.</h2></div></div>
       <div class="marquee" aria-hidden="true">{places}{places}</div>
     </section>
 
     <!-- Contact: full-bleed photo, big playful line, stickers (closing screen) -->
     <section class="contact contact--photo" id="contact" aria-labelledby="contact-title">
       <div class="contact__stage">
-        <a class="tag-resume" href="{RESUME}" target="_blank" rel="noopener">View resume <span class="eyes" aria-hidden="true"><i><b></b></i><i><b></b></i></span></a>
-        <h2 class="contact__title" id="contact-title">Let's make <span class="sticker-star" aria-hidden="true">✦</span> complex<br>things <span class="sel"><span class="sel__word">simple</span><i></i><i></i><i></i><i></i><span class="sel__cursor" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 2l18 8-8 2.5L10 21z" fill="#E4F98C" stroke="#15162B" stroke-width="1.5" stroke-linejoin="round"/></svg><em>Pranay</em></span></span>.</h2>
+        <a class="tag-resume" href="{RESUME}" target="_blank" rel="noopener">see my resume {I['arrow']}</a>
+        <h2 class="contact__title" id="contact-title">Let's make complex<br>things <span class="scrib">simple<svg class="scrib__line" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C46 7 104 5 196 10"/><path d="M22 20C74 14 128 14 178 17"/></svg></span>.</h2>
         <div class="contact__chips">
           <span class="cchip"><span>Say hi at <b>{EMAIL}</b></span><button type="button" data-copy-email="{EMAIL}">copy</button></span>
           <a class="cchip cchip--link" href="{LINKEDIN}" target="_blank" rel="noopener">Connect on LinkedIn {I['arrow']}</a>
