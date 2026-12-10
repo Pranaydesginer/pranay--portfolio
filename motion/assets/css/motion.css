@@ -982,3 +982,25 @@ body { overflow-x: clip; }
   /* tiny screenshots inside the sentence are unreadable on a phone; let the words do the work */
   .intro-card .sticker { display: none; }
 }
+/* lite mode must keep the dark-section tabs dark, or "All" / "Personal" vanish */
+.lite .work .tabs { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .18); }
+
+/* mobile QA: readable small labels and finger-sized targets */
+@media (max-width: 760px) {
+  .istat span { font-size: 11.5px; }
+  .file__preview b, .file__name small { font-size: 12px; }
+  .topbar__me { min-width: 40px; min-height: 40px; justify-content: center; }
+  .cchip button { min-height: 36px; padding: 10px 16px; }
+}
+/* phones held sideways: keep the welcome polaroid + Enter on one screen */
+@media (max-height: 520px) {
+  .welcome__inner { gap: 12px; }
+  .wpol { padding: 8px 8px 0; }
+  .wpol img { width: 150px; height: 150px; }
+  .wpol figcaption { min-height: 42px; font-size: 24px; padding: 2px 4px 6px; }
+  .welcome__hint { display: none; }
+}
+.swipe-hint { display: none; }
+@media (max-width: 1100px) {
+  .swipe-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 -6px; font-family: var(--hand); font-weight: 700; font-size: 22px; color: #fff; opacity: .9; rotate: -2deg; }
+}

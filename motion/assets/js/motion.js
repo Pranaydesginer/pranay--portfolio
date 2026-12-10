@@ -503,7 +503,6 @@
     };
     window.addEventListener('scroll', recheck, { passive: true });
     window.addEventListener('wheel', recheck, { passive: true });
-    if (lenis && lenis.on) lenis.on('scroll', recheck);
     var hideCur = function () { cur.classList.remove('is-on'); };
     document.addEventListener('pointerleave', hideCur);
     window.addEventListener('blur', hideCur);
