@@ -1024,3 +1024,10 @@ body { overflow-x: clip; }
 .liquid::after { opacity: .35; }
 .bloom::before, .bloom::after { opacity: .6; }
 .clouds { opacity: .7; }
+/* "How I work": a plain heading, not a glass pill that reads like a button */
+.ways__head .h-lg { display: block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; }
+.ways.is-in .scrib__line path { stroke-dashoffset: 0; }
+/* all 5 stamps fit on laptop widths instead of the last one being cut off */
+@media (min-width: 1101px) {
+  .stamp-wrap { width: min(clamp(200px, 16vw, 248px), calc((100vw - 2 * var(--pad) - 4 * 18px - 24px) / 5)); }
+}

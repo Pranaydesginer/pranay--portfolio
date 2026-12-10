@@ -196,7 +196,7 @@ def build():
     <!-- How I work: halftone stamps on liquid blue -->
     <section class="ways" id="process" aria-labelledby="ways-title">
       {liquid()}
-      <div class="ways__head"><h2 class="h-lg glass" id="ways-title" style="color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));border-color:rgba(255,255,255,.4)">How I work</h2></div>
+      <div class="ways__head"><h2 class="h-lg" id="ways-title">How I <span class="scrib">work<svg class="scrib__line" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C46 7 104 5 196 10"/><path d="M22 20C74 14 128 14 178 17"/></svg></span></h2></div>
       <p class="swipe-hint" aria-hidden="true">swipe for all 5 <svg viewBox="0 0 40 14" width="34" height="12"><path d="M2 8c10-5 22-6 34-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M30 2l6 5-7 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       <div class="stamps">{stamps}
       </div>
