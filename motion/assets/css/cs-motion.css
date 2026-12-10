@@ -145,3 +145,33 @@ body.csm {
   .csm .cs-facts { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .csm-top { animation: none; } }
+
+/* v12 — prev/next as two clean cards, and a hand-made footer like the home page */
+.csm .pn { grid-template-columns: 1fr 1fr; gap: 18px; }
+.csm .cs-next + .pn, .csm .pn { margin-top: 0; }
+@media (max-width: 760px) {
+  .csm .pn { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .csm .pn__cell { padding: 16px; }
+  .csm .pn__name { font-size: 16px; }
+}
+.csm-foot__kicker { font-family: "Caveat", cursive; font-size: 28px; font-weight: 700; letter-spacing: 0; text-transform: none; rotate: -2deg; }
+.csm-foot__title .scrib { position: relative; display: inline-block; padding: 0; border-radius: 0; background: none; color: var(--m-lime); }
+.csm-foot__title .scrib__line { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .32em; overflow: visible; }
+.csm-foot__title .scrib__line path { fill: none; stroke: var(--m-lime); stroke-width: 5; stroke-linecap: round; }
+.csm-foot__title .scrib__line path + path { stroke-width: 3.5; opacity: .75; }
+/* Pocketly anatomy: a later desktop rule overrode the phone layout and pushed the notes off-screen */
+@media (max-width: 760px) {
+  .csm .pk-anatomy { grid-template-columns: 1fr; gap: 28px; }
+  .csm .pk-anatomy__phone { max-width: 240px; margin: 0 auto; }
+}
+/* Pocketly design system: stop the colour/type blocks spilling off small phones */
+@media (max-width: 760px) {
+  .csm .pk-ds { grid-template-columns: minmax(0, 1fr); }
+  .csm .pk-ds__block { min-width: 0; }
+  .csm .pk-type2 { grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
+  .csm .pk-type2__chars { overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .csm .pn__cell--empty { display: none; }
+  .csm .pn__cell--empty + .pn__cell, .csm .pn__cell:has(+ .pn__cell--empty) { grid-column: 1 / -1; }
+}

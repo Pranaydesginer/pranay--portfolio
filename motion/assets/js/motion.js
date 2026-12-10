@@ -261,18 +261,19 @@
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>';
   var EMAIL_MSG = 'or email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br><button class="msg__copy" type="button" data-copy>Copy email</button>';
   var SCRIPT = [
-    ['me', 'hey, what do you do?'],
-    ['them', 'I make complicated workflows feel simple 🙂'],
-    ['me', 'nice, I could use someone like that.'],
-    ['them', FILE + 'here you go, my resume!'],
+    ['me', 'hi Pranay, are you open to new roles?'],
+    ['them', 'Hi! Yes, I\'m looking for Product Designer and UX roles, full-time or freelance.'],
+    ['me', 'what are you working on right now?'],
+    ['them', 'B2B SaaS for jewellery retail at Cixcent: the ERP24K platform, two mobile apps and Loans 24K, a fintech web app.'],
+    ['me', 'can I see your resume?'],
+    ['them', FILE + 'sure, here it is'],
     ['them', EMAIL_MSG]
   ];
   var ANSWERS = {
-    'are you open to work?': 'Yes! Full-time Product Designer, UX Designer and User Researcher roles, and freelance projects.',
     'what can you do?': 'Requirements → user flows → wireframes → high-fidelity UI → dev handoff. Mostly <b>B2B SaaS, ERP and mobile apps</b>.',
     'where are you based?': 'Hyderabad, India 📍',
     'show me your work': 'Here you go, my projects are right below 👇',
-    'download resume': FILE + 'one tap and it\'s yours.'
+    'see your resume': FILE + 'here it is, it opens in Google Drive.'
   };
   function typingThen(fn, ms) {
     if (calm()) { fn(); return; }

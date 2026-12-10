@@ -55,6 +55,8 @@ def page(slug):
     main_cls = grab(r'<main class="(frame cs[^"]*)">', src)
     main = grab(r'<main class="frame cs[^"]*">(.*?)</main>', src)
     main = relink(main)
+    # the top bar and footer already link back to all work; the middle pill only crowded the prev/next cards
+    main = re.sub(r'\s*<a class="pn__all"[^>]*>.*?</a>', '', main)
     return f'''<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -69,7 +71,7 @@ def page(slug):
   <script>document.documentElement.classList.add('js','nav-in','welcomed');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/cs-base.css">
   <link rel="stylesheet" href="assets/css/cs-motion.css">
 </head>
@@ -89,8 +91,8 @@ def page(slug):
 
   <footer class="csm-foot">
     <div class="csm-foot__inner">
-      <p class="csm-foot__kicker">Like what you see?</p>
-      <h2 class="csm-foot__title">Let's make complex things <span>simple.</span></h2>
+      <p class="csm-foot__kicker">liked this one?</p>
+      <h2 class="csm-foot__title">Let's make complex things <span class="scrib">simple<svg class="scrib__line" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C46 7 104 5 196 10"/><path d="M22 20C74 14 128 14 178 17"/></svg></span>.</h2>
       <div class="csm-foot__actions">
         <a class="csm-btn csm-btn--lime" href="mailto:{EMAIL}">Say hi at {EMAIL}</a>
         <a class="csm-btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {ARROW}</a>
