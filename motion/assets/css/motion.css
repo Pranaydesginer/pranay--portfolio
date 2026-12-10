@@ -1013,11 +1013,6 @@ body { overflow-x: clip; }
 .scrib__line path + path { stroke-width: 3.5; opacity: .75; transition-delay: 1.1s; }
 .contact--photo.is-in .scrib__line path, :root.calm .scrib__line path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) { .scrib__line path { stroke-dashoffset: 0; transition: none; } }
-/* resume: a plain handwritten link, no googly eyes */
-.tag-resume { display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; border-radius: 0; background: none; box-shadow: none; transform: rotate(-3deg); color: #fff;
-  font: 700 26px/1 var(--hand); letter-spacing: 0; text-transform: none; border-bottom: 2px solid rgba(228, 249, 140, .7); }
-.tag-resume:hover { background: none; transform: rotate(-3deg) translateY(-2px); border-bottom-color: var(--lime); }
-.tag-resume svg { width: 18px; height: 18px; }
 /* small handwritten eyebrow instead of tracked caps */
 .label--hand { font-family: var(--hand); font-size: 24px; font-weight: 700; letter-spacing: 0; text-transform: none; }
 /* calmer background: fewer glowing blobs, no grain */

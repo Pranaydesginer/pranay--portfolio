@@ -226,7 +226,7 @@ def build():
     <!-- Contact: full-bleed photo, big playful line, stickers (closing screen) -->
     <section class="contact contact--photo" id="contact" aria-labelledby="contact-title">
       <div class="contact__stage">
-        <a class="tag-resume" href="{RESUME}" target="_blank" rel="noopener">see my resume {I['arrow']}</a>
+        <a class="tag-resume" href="{RESUME}" target="_blank" rel="noopener">View resume <span class="eyes" aria-hidden="true"><i><b></b></i><i><b></b></i></span></a>
         <h2 class="contact__title" id="contact-title">Let's make complex<br>things <span class="scrib">simple<svg class="scrib__line" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C46 7 104 5 196 10"/><path d="M22 20C74 14 128 14 178 17"/></svg></span>.</h2>
         <div class="contact__chips">
           <span class="cchip"><span>Say hi at <b>{EMAIL}</b></span><button type="button" data-copy-email="{EMAIL}">copy</button></span>
