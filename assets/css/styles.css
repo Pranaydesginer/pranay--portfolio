@@ -1737,3 +1737,13 @@ body.is-leaving { opacity: 0; }
   .bring__item { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
   .bring__item h3 { align-self: start; }
 }
+
+/* Pocketly on phones: a later desktop rule overrode the phone layout and pushed text off-screen */
+@media (max-width: 760px) {
+  .pk-anatomy { grid-template-columns: 1fr; gap: 28px; }
+  .pk-anatomy__phone { max-width: 240px; margin: 0 auto; }
+  .pk-ds { grid-template-columns: minmax(0, 1fr); }
+  .pk-ds__block { min-width: 0; }
+  .pk-type2 { grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
+  .pk-type2__chars { overflow-wrap: anywhere; }
+}
