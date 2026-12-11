@@ -16,6 +16,8 @@ CASES = ['digital-savings', 'share-catalogue', 'banner-configuration',
          'pocketly', 'gamyam', 'kfc', 'freshfarm']
 
 EMAIL = 'pranaydesigner03@gmail.com'
+PHONE = '+91 86889 52435'
+TEL = 'tel:+918688952435'
 LINKEDIN = 'https://www.linkedin.com/in/pranay-chowdary-puthumbaka-728284301/'
 BEHANCE = 'https://www.behance.net/pranayputhumb'
 RESUME = 'https://drive.google.com/file/d/1-sXQrkiLeYeNuJlTmqNlxeFol_ezvRS1/view?usp=sharing'
@@ -95,6 +97,7 @@ def page(slug):
       <h2 class="csm-foot__title">Let's make complex things <span class="scrib">simple<svg class="scrib__line" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15C46 7 104 5 196 10"/><path d="M22 20C74 14 128 14 178 17"/></svg></span>.</h2>
       <div class="csm-foot__actions">
         <a class="csm-btn csm-btn--lime" href="mailto:{EMAIL}">Say hi at {EMAIL}</a>
+        <a class="csm-btn" href="{TEL}" aria-label="Call Pranay on {PHONE}">Call {PHONE}</a>
         <a class="csm-btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn {ARROW}</a>
         <a class="csm-btn" href="{BEHANCE}" target="_blank" rel="noopener">Behance {ARROW}</a>
       </div>

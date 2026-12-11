@@ -259,7 +259,7 @@
     '<span class="file__row"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>' +
     '<span class="file__name">Pranay Resume.pdf<small>PDF · opens in Google Drive</small></span>' +
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>';
-  var EMAIL_MSG = 'or email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br><button class="msg__copy" type="button" data-copy>Copy email</button>';
+  var EMAIL_MSG = 'or email me at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a><br>or call <a href="tel:+918688952435">+91 86889 52435</a><br><button class="msg__copy" type="button" data-copy>Copy email</button>';
   var SCRIPT = [
     ['me', 'hi Pranay, are you open to new roles?'],
     ['them', 'Hi! Yes, I\'m looking for Product Designer and UX roles, full-time or freelance.'],
@@ -712,6 +712,15 @@
       b.style.setProperty('--ex', (dx / d * m).toFixed(1) + 'px'); b.style.setProperty('--ey', (dy / d * m).toFixed(1) + 'px');
     });
   }, { passive: true });
+
+  // copy phone
+  var pbtn = c.querySelector('[data-copy-phone]');
+  if (pbtn) pbtn.addEventListener('click', function () {
+    var v = pbtn.getAttribute('data-copy-phone');
+    function ok() { pbtn.textContent = 'copied ✓'; pbtn.classList.add('is-done'); setTimeout(function () { pbtn.textContent = 'copy'; pbtn.classList.remove('is-done'); }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(ok, function () { window.location.href = 'tel:' + v.replace(/\s/g, ''); });
+    else window.location.href = 'tel:' + v.replace(/\s/g, '');
+  });
 
   // copy email
   var btn = c.querySelector('[data-copy-email]');
