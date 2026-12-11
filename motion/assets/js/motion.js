@@ -402,7 +402,7 @@
         if (i === 0) { greetEl.textContent = word; return; }
         greetEl.classList.add('is-swapping');
         later(function () { greetEl.textContent = word; greetEl.classList.remove('is-swapping'); }, 170);
-      }, 600 + i * 550);
+      }, 300 + i * 600);
     });
     later(function () { intro.classList.add('block-in'); }, 2500);
     later(function () { intro.classList.add('block-out'); greetEl.textContent = ''; }, 3200);
@@ -426,7 +426,8 @@
       if (done) return; done = true;
       document.removeEventListener('keydown', welcomeKeys);
       welcome.classList.add('is-leaving');
-      setTimeout(function () { welcome.style.display = 'none'; playIntro(); }, 500);
+      playIntro(); // intro sits under the welcome (z 49 vs 50), so they crossfade with no blank frame
+      setTimeout(function () { welcome.style.display = 'none'; }, 500);
     };
     var welcomeKeys = function (e) {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); continueOn(); }
