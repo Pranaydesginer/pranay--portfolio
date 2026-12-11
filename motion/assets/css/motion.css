@@ -1048,3 +1048,4 @@ body { overflow-x: clip; }
 .cchip--phone a svg { width: 16px; height: 16px; flex: none; }
 .cchip--phone a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .msg a[href^="tel:"] { white-space: nowrap; }
+.cchip--phone a { min-height: 40px; padding: 4px 0; margin: -4px 0; }
