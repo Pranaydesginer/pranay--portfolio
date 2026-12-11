@@ -68,7 +68,7 @@ def page(slug):
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <link rel="icon" href="{FAVICON}">
-  <script>document.documentElement.classList.add('js','nav-in','welcomed');</script>
+  <script>document.documentElement.classList.add('js','nav-in','welcomed');try{{if(sessionStorage.getItem('pp2-curtain')){{sessionStorage.removeItem('pp2-curtain');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('from-home')}}}}catch(e){{}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">

@@ -175,3 +175,9 @@ body.csm {
   .csm .pn__cell--empty { display: none; }
   .csm .pn__cell--empty + .pn__cell, .csm .pn__cell:has(+ .pn__cell--empty) { grid-column: 1 / -1; }
 }
+
+/* arriving from the home page: the blue curtain that covered the home page lifts off this page,
+   so there is no white flash between the two */
+.from-home body::before { content: ""; position: fixed; inset: 0; z-index: 9999; background: #4148D6; pointer-events: none;
+  animation: csm-curtain-out .75s cubic-bezier(.76, 0, .24, 1) .08s forwards; }
+@keyframes csm-curtain-out { to { transform: translateY(-100%); } }

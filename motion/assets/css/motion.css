@@ -1031,3 +1031,14 @@ body { overflow-x: clip; }
 @media (min-width: 1101px) {
   .stamp-wrap { width: min(clamp(200px, 16vw, 248px), calc((100vw - 2 * var(--pad) - 4 * 18px - 24px) / 5)); }
 }
+
+/* mobile: the chat must never trap the page scroll. Lenis' [data-lenis-prevent] sets
+   overscroll-behavior: contain, which stopped a swipe over the chat from moving the page. */
+@media (hover: none), (pointer: coarse), (max-width: 1000px) {
+  .chat__log[data-lenis-prevent] { overflow: hidden; overscroll-behavior: auto; justify-content: flex-end; touch-action: pan-y; }
+  .chat__log > * { flex-shrink: 0; }
+}
+/* phones: a solid top bar, so headings scrolling underneath don't show through it */
+@media (max-width: 760px) {
+  .topbar, .lite .topbar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

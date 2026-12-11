@@ -420,7 +420,7 @@
     if (reducedMotion) textEl.textContent = word;
     else {
       var wi = 0;
-      var typer = setInterval(function () { textEl.textContent = Array.from(word).slice(0, ++wi).join(''); if (wi >= Array.from(word).length) clearInterval(typer); }, 140);
+      var typer = setInterval(function () { textEl.textContent = Array.from(word).slice(0, ++wi).join(''); if (wi >= Array.from(word).length) clearInterval(typer); }, 95);
     }
     var continueOn = function () {
       if (done) return; done = true;
@@ -444,7 +444,7 @@
     document.addEventListener('keydown', welcomeKeys);
     welcome.addEventListener('click', continueOn);
     // Continue on its own: no click needed (Enter / click still go faster)
-    var AUTO = reducedMotion ? 900 : 2300;
+    var AUTO = reducedMotion ? 900 : (Array.from(word).length * 95 + 1300);
     var autoGo = function () {
       if (done) return;
       welcome.style.setProperty('--auto', AUTO + 'ms');
@@ -474,7 +474,7 @@
       var t = a.querySelector('.card__title');
       curtainTitle.textContent = t ? t.textContent : '';
       curtain.classList.add('is-in');
-      try { sessionStorage.setItem('pp2-ret', String(Math.round(window.scrollY))); } catch (err) {}
+      try { sessionStorage.setItem('pp2-ret', String(Math.round(window.scrollY))); sessionStorage.setItem('pp2-curtain', '1'); } catch (err) {}
       setTimeout(function () { window.location.href = a.href; }, 850);
     });
   });
@@ -591,6 +591,7 @@
     }
     return { top: top, bottom: bottom };
   }
+  var SMALL = window.matchMedia('(max-width: 760px)').matches;
   secs.forEach(function (s, i) {
     s.style.zIndex = String(i + 1);
     var shade = document.createElement('div'); shade.className = 'sheet-shade'; shade.setAttribute('aria-hidden', 'true');
@@ -647,12 +648,12 @@
       }
       var cv = cover.toFixed(3);
       var off2 = s._off || 0;
-      var tf = (off2 ? 'translateY(' + off2.toFixed(1) + 'px)' : '') + (cover > 0.001 ? ' scale(' + (1 - cover * 0.06).toFixed(4) + ')' : '');
+      var tf = (off2 ? 'translateY(' + off2.toFixed(1) + 'px)' : '') + (cover > 0.001 ? ' scale(' + (1 - cover * (SMALL ? 0.03 : 0.06)).toFixed(4) + ')' : '');
       if (s._tf !== tf) { s._tf = tf; s.style.transform = tf; }
       if (s._cv !== cv) {
         s._cv = cv;
         var sh = s._shade || (s._shade = s.querySelector(':scope > .sheet-shade'));
-        if (sh) sh.style.opacity = (cover * 0.55).toFixed(3);
+        if (sh) sh.style.opacity = (cover * (SMALL ? 0.28 : 0.55)).toFixed(3);
         // fully covered or far below: pause its looping background animations
         s.classList.toggle('is-covering', cover > 0.001);
       }
