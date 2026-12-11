@@ -402,7 +402,7 @@
         if (i === 0) { greetEl.textContent = word; return; }
         greetEl.classList.add('is-swapping');
         later(function () { greetEl.textContent = word; greetEl.classList.remove('is-swapping'); }, 170);
-      }, 300 + i * 600);
+      }, 150 + i * 620);
     });
     later(function () { intro.classList.add('block-in'); }, 2500);
     later(function () { intro.classList.add('block-out'); greetEl.textContent = ''; }, 3200);
